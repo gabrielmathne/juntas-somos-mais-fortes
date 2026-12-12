@@ -4,6 +4,7 @@ Servidor só com a biblioteca padrão do Python: nenhuma dependência, nenhum cu
 Rodar:  python -m app.web   e abrir http://localhost:8000
 """
 import html
+from pathlib import Path
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
@@ -23,7 +24,12 @@ a{color:var(--roxo)}
 .topo{background:#fff;border-bottom:1px solid #ece6f3;position:sticky;top:0;z-index:5}
 .topo .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texto);margin-right:auto}
-.marca .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7c4dbb,#5b2a91);display:grid;place-items:center;color:#fff;font-size:20px}
+.marca .logo{height:46px;width:auto;display:block}
+.ajuda{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;align-items:start}
+@media(max-width:820px){.ajuda{grid-template-columns:1fr}}
+.formas{list-style:none;padding:0;margin:8px 0 0}.formas li{padding:10px 0;border-bottom:1px solid var(--lilas2)}.formas li:last-child{border:0}
+.formas b{display:block}.formas span{color:var(--suave);font-size:.9rem}
+.logo-hero{max-width:280px;width:100%;background:#fff;border-radius:16px;padding:10px 14px;margin-bottom:14px}
 .marca b{font-size:1.05rem;line-height:1.1}.marca small{display:block;color:var(--suave);font-weight:400;font-size:.78rem}
 .topo nav{display:flex;flex-wrap:wrap;gap:4px}
 .topo nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--suave);font-weight:600;font-size:.93rem}
@@ -100,8 +106,19 @@ details.grupo{margin:10px 0}details summary{cursor:pointer;font-weight:700;paddi
 footer{text-align:center;color:var(--suave);font-size:.82rem;padding:24px}
 """
 
+FORMAS_DE_AJUDAR = {
+    "oficinas": ("Ensinar ou ajudar nas oficinas", "costura, culinária, artesanato, informática"),
+    "palestra": ("Dar uma palestra ou orientação", "saúde, direitos, inclusão, finanças da casa"),
+    "divulgacao": ("Divulgar a Juntas", "redes sociais, fotos, cartazes, contar para conhecidos"),
+    "materiais": ("Doar materiais ou alimentos", "tecidos, linhas, lanche das rodas, itens para a feira"),
+    "espaco": ("Emprestar espaço, transporte ou equipamento", "sala para oficina, carro no dia da feira"),
+    "profissional": ("Ajudar com o que você faz no trabalho", "contabilidade, jurídico, design, psicologia"),
+    "dinheiro": ("Fazer uma doação em dinheiro", "única ou mensal; tudo aparece na página de transparência"),
+}
+TEMPO = ["Ainda não sei", "Algumas horas por mês", "Uma vez por semana", "Só em eventos, como a feira"]
+
 MENU = [("/", "Início"), ("/transparencia", "Transparência"), ("/quero-ajudar", "Quero ajudar"),
-        ("/acessibilidade", "Inclusão"), ("/admin", "Gestão"), ("/whatsapp", "💬 WhatsApp")]
+        ("/acessibilidade", "Inclusão"), ("/admin", "Gestão"), ("/whatsapp", "WhatsApp")]
 
 
 def pagina(titulo, corpo, ativo=""):
@@ -111,7 +128,7 @@ def pagina(titulo, corpo, ativo=""):
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(titulo)} · Juntas Somos Mais Fortes</title>
 <style>{CSS}</style></head><body>
-<div class="topo"><div class="in"><a class="marca" href="/"><span class="logo">💜</span><b>Juntas Somos Mais Fortes<small>Recife · PE</small></b></a>
+<div class="topo"><div class="in"><a class="marca" href="/"><img class="logo" src="/static/logo.png" alt="Logo Juntas Somos Mais Fortes"><b>Juntas Somos Mais Fortes<small>Recife · PE</small></b></a>
 <nav>{menu}</nav></div></div>
 <div class="faixa">Protótipo de hackathon · <b>todos os dados são sintéticos (fictícios)</b> · código gerado com IA (Claude Code)</div>
 <main>{corpo}</main>
@@ -132,14 +149,14 @@ def barra(rotulo, valor, maximo, texto, classe=""):
 
 def lista_alertas(alertas, compacto=False):
     if not alertas:
-        return "<p>Nenhum alerta. 🎉</p>"
+        return "<p>Nenhum alerta.</p>"
     if compacto:
         return "".join(
             f'<div class="alerta-item {a.gravidade}"><b>{e(a.titulo)}</b><br>'
-            f'<span class="sug">👉 {e(a.sugestao)}</span></div>' for a in alertas)
+            f'<span class="sug">O que fazer: {e(a.sugestao)}</span></div>' for a in alertas)
     return "".join(
         f'<div class="alerta-item {a.gravidade}"><b>{e(a.titulo)}</b> <span class="tag">{e(a.origem)}</span><br>'
-        f'<span class="explica">{e(a.detalhe)}</span><br><span class="sug">👉 {e(a.sugestao)}</span></div>'
+        f'<span class="explica">{e(a.detalhe)}</span><br><span class="sug">O que fazer: {e(a.sugestao)}</span></div>'
         for a in alertas)
 
 
@@ -183,10 +200,11 @@ class App:
                (ind.linha_base(self.estado.atendimentos, "Roda de conversa") or 0)
         corpo = f"""
 <section class="hero"><div>
+<img class="logo-hero" src="/static/logo.png" alt="Logo Juntas Somos Mais Fortes">
 <h1>Juntas, nenhuma mãe fica sozinha.</h1>
 <p>Apoiamos mulheres e mães de Recife, muitas chefes de família e mães de crianças neurodivergentes, com oficinas
 de geração de renda, rodas de conversa, palestras de inclusão e a feira solidária.</p>
-<p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><a class="btn zap" href="/whatsapp">💬 Falar no WhatsApp</a>
+<p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><a class="btn zap" href="/whatsapp">Falar no WhatsApp</a>
 <a class="btn claro" href="/quero-ajudar">Quero ajudar</a></p></div>
 <div class="caixa"><span class="rotulo" style="color:#e9dcf8">Em 2026 (dados sintéticos)</span>
 <div><span>Atendimentos por mês</span><b>~{base:.0f}</b></div>
@@ -204,10 +222,10 @@ de geração de renda, rodas de conversa, palestras de inclusão e a feira solid
 
 <h2>O que fazemos</h2>
 <div class="grade">
- <div class="card"><span class="rotulo">Toda terça, 14h</span><b>🧵 Oficina de costura</b><p class="explica">Aprender um ofício para gerar renda.</p></div>
- <div class="card"><span class="rotulo">Última sexta do mês</span><b>🗣️ Roda de conversa</b><p class="explica">Acolhimento entre mães.</p></div>
- <div class="card"><span class="rotulo">Trimestral</span><b>🛍️ Feira solidária</b><p class="explica">Venda do que é produzido nas oficinas.</p></div>
- <div class="card"><span class="rotulo">Aberta a todos</span><b>🤝 Palestras de inclusão</b><p class="explica"><a href="/acessibilidade">Como acolher pessoas no espectro autista →</a></p></div>
+ <div class="card"><span class="rotulo">Toda terça, 14h</span><b>Oficina de costura</b><p class="explica">Aprender um ofício para gerar renda.</p></div>
+ <div class="card"><span class="rotulo">Última sexta do mês</span><b>Roda de conversa</b><p class="explica">Acolhimento entre mães.</p></div>
+ <div class="card"><span class="rotulo">Trimestral</span><b>Feira solidária</b><p class="explica">Venda do que é produzido nas oficinas.</p></div>
+ <div class="card"><span class="rotulo">Aberta a todos</span><b>Palestras de inclusão</b><p class="explica"><a href="/acessibilidade">Como acolher pessoas no espectro autista →</a></p></div>
 </div>"""
         return pagina("Início", corpo, "/")
 
@@ -280,29 +298,44 @@ de geração de renda, rodas de conversa, palestras de inclusão e a feira solid
     def quero_ajudar(self, enviado=None):
         aviso = ""
         if enviado:
-            aviso = (f'<div class="alerta-item baixa"><b>Obrigada, {e(enviado)}! 💜</b> A coordenação já recebeu um aviso '
+            aviso = (f'<div class="alerta-item baixa"><b>Obrigada, {e(enviado)}!</b> A coordenação já recebeu um aviso '
                      'no WhatsApp e vai falar com você.</div>')
+        opcoes = "".join(f'<option value="{k}">{e(t)}</option>' for k, (t, _) in FORMAS_DE_AJUDAR.items())
+        tempos = "".join(f"<option>{e(t)}</option>" for t in TEMPO)
+        formas = "".join(f"<li><b>{e(t)}</b><span>{e(x)}</span></li>" for t, x in FORMAS_DE_AJUDAR.values())
         corpo = f"""
 <h1>Quero ajudar</h1>{aviso}
 <p class="explica">Deixe só um jeito de falar com você. A coordenação recebe um aviso na hora pelo WhatsApp.
 <b>Protótipo: use dados fictícios.</b></p>
-<form class="campos card" method="post" action="/quero-ajudar" style="max-width:560px">
-<label>Como você quer ajudar?</label>
-<select name="tipo"><option value="voluntaria">Quero ser voluntária</option><option value="doador">Quero doar</option></select>
-<label>Seu nome (ou apelido)</label><input name="nome" required maxlength="60">
-<label>WhatsApp para contato (fictício)</label><input name="contato" required maxlength="30" placeholder="(81) 90000-0000">
-<label>O que você sabe fazer ou como quer apoiar? (opcional)</label>
-<textarea name="mensagem" rows="3" maxlength="400" placeholder="Ex.: costura, divulgação, 3 horas no sábado..."></textarea>
-<p><button class="btn" type="submit">Enviar</button></p></form>"""
+<div class="ajuda">
+<form class="campos card" method="post" action="/quero-ajudar">
+<label for="tipo">1. Como você gostaria de ajudar?</label>
+<select id="tipo" name="tipo">{opcoes}</select>
+<label for="tempo">2. Quanto tempo você teria? (opcional)</label>
+<select id="tempo" name="tempo">{tempos}</select>
+<label for="nome">3. Seu nome (ou apelido)</label><input id="nome" name="nome" required maxlength="60">
+<label for="contato">4. WhatsApp para a coordenação falar com você (fictício)</label><input id="contato" name="contato" required maxlength="30" placeholder="(81) 90000-0000">
+<label for="mensagem">5. Quer contar mais alguma coisa? (opcional)</label>
+<textarea id="mensagem" name="mensagem" rows="3" maxlength="400" placeholder="Ex.: sei costurar, posso aos sábados de manhã"></textarea>
+<p><button class="btn" type="submit">Quero ajudar</button></p></form>
+<aside class="card"><h2 style="margin-top:0">Dá para ajudar de muitos jeitos</h2>
+<p class="explica">Ajudar não é só doar dinheiro. Um pouco do seu tempo, do que você sabe fazer ou de algo que você tem
+em casa já muda a semana de muitas mães.</p>
+<ul class="formas">{formas}</ul>
+<p class="explica" style="margin-bottom:0">Não precisa ter experiência. A coordenação conversa com você e encontra o jeito
+que cabe na sua rotina.</p></aside></div>"""
         return pagina("Quero ajudar", corpo, "/quero-ajudar")
 
-    def registrar_contato(self, tipo, nome, contato, mensagem):
-        tipo = "voluntaria" if tipo != "doador" else "doador"
+    def registrar_contato(self, tipo, nome, contato, mensagem, tempo=""):
+        tipo = {"voluntaria": "oficinas", "doador": "dinheiro"}.get(tipo, tipo)
+        if tipo not in FORMAS_DE_AJUDAR:
+            tipo = "oficinas"
+        tempo = tempo if tempo in TEMPO else ""
         self.estado.contatos.append({"tipo": tipo, "nome": nome, "contato": contato, "mensagem": mensagem,
-                                     "data": HOJE.isoformat()})
-        papel = "quer ser voluntária" if tipo == "voluntaria" else "quer doar"
-        extra = f" Disse: \"{mensagem}\"." if mensagem else ""
-        self.zap.notificar_coordenadora(f"Novo contato pelo site: {nome} {papel}.{extra} Responda em até 48 h.")
+                                     "tempo": tempo, "data": HOJE.isoformat()})
+        forma = FORMAS_DE_AJUDAR[tipo][0].lower()
+        extra = (f" Tempo: {tempo.lower()}." if tempo and tempo != TEMPO[0] else "") + (f" Disse: \"{mensagem}\"." if mensagem else "")
+        self.zap.notificar_coordenadora(f"Novo contato pelo site: {nome} quer {forma}.{extra} Responda em até 48 h.")
 
     # -------------------------------------------------------- acessibilidade
     def acessibilidade(self):
@@ -317,23 +350,23 @@ acolher. <b>Não pedimos laudo, diagnóstico nem dado pessoal.</b> Conteúdo ori
 não substitui o acompanhamento de profissionais de saúde e educação.</p>
 <h2>Como ser uma pessoa que acolhe</h2>
 <div class="grade">
- <div class="card"><b>🗣️ Fale com respeito</b><p class="explica">Use "pessoa no espectro autista", "criança neurodivergente"
+ <div class="card"><b>Fale com respeito</b><p class="explica">Use "pessoa no espectro autista", "criança neurodivergente"
  ou "criança com TEA". Nunca use apelidos ou termos que diminuem. Fale <i>com</i> a pessoa, não <i>sobre</i> ela na frente dela.</p></div>
- <div class="card"><b>🔇 Ambientes mais tranquilos</b><p class="explica">Barulho, luz forte e muita gente podem sobrecarregar.
+ <div class="card"><b>Ambientes mais tranquilos</b><p class="explica">Barulho, luz forte e muita gente podem sobrecarregar.
  Ofereça um canto calmo, diminua o som e dê tempo. Agitação não é "birra" nem "má educação".</p></div>
- <div class="card"><b>📅 Previsibilidade ajuda</b><p class="explica">Avise antes das mudanças de rotina. Explique o que vai
+ <div class="card"><b>Previsibilidade ajuda</b><p class="explica">Avise antes das mudanças de rotina. Explique o que vai
  acontecer com frases curtas e, se possível, com imagens.</p></div>
- <div class="card"><b>🤝 Apoie a mãe também</b><p class="explica">Ofereça ajuda concreta: ficar com outros filhos, acompanhar
+ <div class="card"><b>Apoie a mãe também</b><p class="explica">Ofereça ajuda concreta: ficar com outros filhos, acompanhar
  numa consulta, ouvir sem julgar. Quem cuida também precisa de cuidado.</p></div>
- <div class="card"><b>🏫 Na escola</b><p class="explica">A inclusão é um direito. A família pode conversar com a escola sobre
+ <div class="card"><b>Na escola</b><p class="explica">A inclusão é um direito. A família pode conversar com a escola sobre
  adaptações. Leve suas dúvidas para a nossa palestra sobre escola e inclusão.</p></div>
- <div class="card"><b>❓ Na dúvida, pergunte</b><p class="explica">Cada pessoa é única. Pergunte à família o que ajuda e o que
+ <div class="card"><b>Na dúvida, pergunte</b><p class="explica">Cada pessoa é única. Pergunte à família o que ajuda e o que
  incomoda, em vez de supor.</p></div>
 </div>
 <h2>Palestras de inclusão</h2>
 <p class="explica">Abertas e gratuitas. Os temas vêm das dúvidas que as mães mandam pelo WhatsApp (de forma anônima).</p>
 <table><tr><th>Data</th><th>Tema</th><th>Formato</th><th>Situação</th></tr>{pal}</table>
-<p><a class="btn zap" href="/whatsapp?p=mae">💬 Mandar uma dúvida pelo WhatsApp</a></p>"""
+<p><a class="btn zap" href="/whatsapp?p=mae">Mandar uma dúvida pelo WhatsApp</a></p>"""
         return pagina("Acessibilidade e inclusão", corpo, "/acessibilidade")
 
     # ---------------------------------------------------------------- admin
@@ -358,7 +391,7 @@ confirma a troca. Nenhuma biometria é guardada. No protótipo não há senha ne
                  ("metas", "Metas"), ("reunioes", "Reuniões")]
         aba = aba if aba in dict(itens) else "hoje"
         topo = f"""
-<div class="cabeca"><h1>Olá, Célia 💜</h1>
+<div class="cabeca"><h1>Olá, Célia</h1>
 <span class="explica">{HOJE:%d/%m/%Y} · acesso de demonstração · <a href="/admin/sair">sair</a></span></div>
 {abas('/admin', aba, itens)}"""
 
@@ -376,7 +409,7 @@ confirma a troca. Nenhuma biometria é guardada. No protótipo não há senha ne
   <div class="kpi">{len(s.duvidas)}</div><small>dúvidas das mães{f' · {novos} contato(s) novo(s)' if novos else ''}</small></a>
 </div>
 <a class="card atalho" href="/admin?aba=planejamento" style="display:block;margin-top:16px"><span class="rotulo">Plano de 2027</span>
-<b>{len(s.planejamento.get('objetivos', []))} objetivos · {'aprovado ✅' if s.planejamento.get('status') == 'aprovado' else 'rascunho, aguardando sua aprovação'}</b>
+<b>{len(s.planejamento.get('objetivos', []))} objetivos · {'aprovado ' if s.planejamento.get('status') == 'aprovado' else 'rascunho, aguardando sua aprovação'}</b>
 <small> · ver missão, visão, metas e ações →</small></a>
 <h2>Faça primeiro</h2>
 {lista_alertas(urgentes[:3], compacto=True)}
@@ -401,10 +434,10 @@ confirma a troca. Nenhuma biometria é guardada. No protótipo não há senha ne
                                   f" ({t['dia'][8:]}/{t['dia'][5:7]})</li>" for t in o["tarefas"]) \
                     or "<li class='explica'>Sem tarefas nesta semana</li>"
                 objetivos += f"""<div class="card objetivo" style="margin-bottom:14px"><span class="num">{i}</span><b>{e(o['objetivo'])}</b>
-<div class="fluxo"><div><span class="rotulo">🎯 Meta SMART</span>{meta_html}</div>
-<div><span class="rotulo">📋 Plano de ação (5W2H)</span><ul>{acoes}</ul></div>
-<div><span class="rotulo">🗓️ Tarefas desta semana</span><ul>{tarefas}</ul></div></div></div>"""
-            aviso = f'<div class="alerta-item media">⚠️ {e(m["aviso_horas"])}</div>' if m.get("aviso_horas") else ""
+<div class="fluxo"><div><span class="rotulo">Meta SMART</span>{meta_html}</div>
+<div><span class="rotulo">Plano de ação (5W2H)</span><ul>{acoes}</ul></div>
+<div><span class="rotulo">Tarefas desta semana</span><ul>{tarefas}</ul></div></div></div>"""
+            aviso = f'<div class="alerta-item media">{e(m["aviso_horas"])}</div>' if m.get("aviso_horas") else ""
             corpo = f"""{topo}
 <p class="explica">Matriz de planejamento estratégico: {origem}. {status}<br>
 Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
@@ -432,7 +465,7 @@ Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
 <div class="grade dois">{cards}</div>"""
 
         elif aba == "alertas":
-            grupos = [("alta", "🔴 Urgente"), ("media", "🟡 Atenção"), ("baixa", "🔵 Para acompanhar")]
+            grupos = [("alta", "Urgente"), ("media", "Atenção"), ("baixa", "Para acompanhar")]
             blocos = ""
             for g, nome in grupos:
                 lista = [a for a in alertas if a.gravidade == g]
@@ -467,7 +500,7 @@ Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
             orc = fin.situacao_orcamento(s.lancamentos, s.orcamento)
             lanc = "".join(
                 f"<tr><td>{l['data'][8:]}/{l['data'][5:7]}</td><td>{e(l['projeto'])}</td>"
-                f"<td>{e(l['descricao'].replace('Via WhatsApp: ', '💬 '))}</td>"
+                f"<td>{e(l['descricao'].replace('Via WhatsApp: ', ''))}</td>"
                 f"<td class='{'verde-txt' if l['tipo'] == 'entrada' else ''}'>{'+' if l['tipo'] == 'entrada' else '−'} {fin.brl(l['valor'])}</td></tr>"
                 for l in reversed(s.lancamentos[-6:]))
             corpo = f"""{topo}
@@ -488,7 +521,7 @@ Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
 
         else:
             duv = "".join(f"<li><span class='tag'>{e(d['tema'])}</span> {e(d['duvida'])}</li>" for d in s.duvidas)
-            contatos = "".join(f"<li>{e(c['nome'])} · {'quer ser voluntária' if c['tipo'] == 'voluntaria' else 'quer doar'} · {e(c['contato'])}</li>"
+            contatos = "".join(f"<li>{e(c['nome'])} · quer {e(FORMAS_DE_AJUDAR.get(c['tipo'], ('ajudar',))[0].lower())} · {e(c['contato'])}</li>"
                                for c in s.contatos)
             soltos = [a.titulo.split(': ', 1)[-1] for a in alertas if "responsável" in a.titulo.lower()]
             atas_zap = ""
@@ -496,7 +529,7 @@ Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
                 itens_ata = "".join(f"<li>{e(x['tarefa'])}: <b>{e(x['responsavel'] or 'sem responsável')}</b>"
                                     f"{' até ' + x['prazo'].strftime('%d/%m') if x['prazo'] else ''}</li>"
                                     for x in reg["ata"]["encaminhamentos"])
-                atas_zap += f"<div class='card'><b>🎙️ {e(reg['audio']['titulo'])}</b><ul>{itens_ata}</ul></div>"
+                atas_zap += f"<div class='card'><b>{e(reg['audio']['titulo'])}</b><ul>{itens_ata}</ul></div>"
             hist = "".join(
                 f"<tr><td>{a['data'][8:]}/{a['data'][5:7]}</td><td>{e(a['pauta'])}</td><td>{e(a['decisoes'])}</td><td>{e(a['encaminhamentos'])}</td></tr>"
                 for a in s.atas)
@@ -521,7 +554,7 @@ Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
                 "Como falo com a escola sobre a minha filha?"],
         "doador": ["relatório", "quero doar"],
     }
-    AVATAR = {"coordenadora": "👩🏽‍💼", "voluntaria": "🙋🏾‍♀️", "mae": "🤱🏽", "doador": "💚"}
+    AVATAR = {"coordenadora": "C", "voluntaria": "V", "mae": "M", "doador": "D"}
 
     def whatsapp(self, persona):
         persona = persona if persona in PERSONAS else "coordenadora"
@@ -530,7 +563,7 @@ Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
             ultima = self.zap.conversas[p][-1]["texto"].replace("*", "").split("\n")[0] if self.zap.conversas[p] else ""
             lista += (f'<a class="{"on" if p == persona else ""}" href="/whatsapp?p={p}"><span class="av">{self.AVATAR[p]}</span>'
                       f'<span><span class="nm">{e(nome)}</span><br><span class="ult">{e(ultima)}</span></span></a>')
-        msgs = "".join(f'<div class="msg {m["de"]}">{negrito_zap(e(m["texto"]))}<span class="h">{m["hora"]} ✓✓</span></div>'
+        msgs = "".join(f'<div class="msg {m["de"]}">{negrito_zap(e(m["texto"]))}<span class="h">{m["hora"]} </span></div>'
                        for m in self.zap.conversas[persona])
 
         def botao(texto, classe="", campo="texto"):
@@ -540,11 +573,11 @@ Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
         sugestoes = []
         sugestao_plano = self.zap.sugestao_plano() if persona == "coordenadora" else None
         if sugestao_plano:
-            sugestoes.append(botao(sugestao_plano).replace("{rot}", "💡 Responder: " + e(sugestao_plano[:60]) + ("…" if len(sugestao_plano) > 60 else "")))
+            sugestoes.append(botao(sugestao_plano).replace("{rot}", "Responder: " + e(sugestao_plano[:60]) + ("…" if len(sugestao_plano) > 60 else "")))
             sugestoes.append(botao("cancelar").replace("{rot}", "cancelar"))
         else:
             if persona == "coordenadora":
-                sugestoes += [botao(a["id"], "audio", "audio").replace("{rot}", "🎙️ " + e(a["titulo"])) for a in self.estado.audios]
+                sugestoes += [botao(a["id"], "audio", "audio").replace("{rot}", "" + e(a["titulo"])) for a in self.estado.audios]
                 if self.zap.pendentes_sem_dono:
                     alvo = self.zap.pendentes_sem_dono[0]["tarefa"].split()[0].lower()
                     sugestoes.append(botao(f"{alvo}: Gabriela").replace("{rot}", e(f"{alvo}: Gabriela")))
@@ -558,7 +591,7 @@ Na versão real, todos falam com o mesmo número de WhatsApp da ONG.</p></div>
 <div class="zapapp">
  <div class="zaplista"><div class="titulo">Conversas</div>{lista}</div>
  <div class="zapchat">
-  <div class="zaptopo"><span class="av" style="font-size:22px">💜</span><div>Juntas Somos Mais Fortes<small>conversando com {e(PERSONAS[persona])}</small></div></div>
+  <div class="zaptopo"><span class="av" style="font-size:15px;font-weight:700">J</span><div>Juntas Somos Mais Fortes<small>conversando com {e(PERSONAS[persona])}</small></div></div>
   <div class="zapmsgs" id="msgs">{msgs}</div>
   <div class="sugestoes"><span class="rotulo">Sugestões para a demo</span>{''.join(sugestoes)}</div>
   <form class="zapform" method="post" action="/whatsapp"><input type="hidden" name="p" value="{persona}">
@@ -567,6 +600,9 @@ Na versão real, todos falam com o mesmo número de WhatsApp da ONG.</p></div>
 </div>
 <script>var m=document.getElementById('msgs');m.scrollTop=m.scrollHeight;</script>"""
         return pagina("WhatsApp", corpo, "/whatsapp")
+
+
+LOGO = Path(__file__).parent / "static" / "logo.png"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -591,6 +627,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         url = urlparse(self.path)
+        if url.path == "/static/logo.png":
+            dados_b = LOGO.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Length", str(len(dados_b)))
+            self.send_header("Cache-Control", "max-age=3600")
+            self.end_headers()
+            return self.wfile.write(dados_b)
         q = parse_qs(url.query)
         a = self.app
         logado = "demo=coordenadora" in (self.headers.get("Cookie") or "")
@@ -622,7 +666,7 @@ class Handler(BaseHTTPRequestHandler):
             nome = campos.get("nome", "").strip()[:60]
             if nome and campos.get("contato", "").strip():
                 self.app.registrar_contato(campos.get("tipo", ""), nome, campos["contato"].strip()[:30],
-                                           campos.get("mensagem", "").strip()[:400])
+                                           campos.get("mensagem", "").strip()[:400], campos.get("tempo", ""))
                 from urllib.parse import quote
                 return self._redirecionar(f"/quero-ajudar?ok={quote(nome)}")
             return self._redirecionar("/quero-ajudar")

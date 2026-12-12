@@ -26,6 +26,7 @@ test_ca27_acessibilidade_nao_pede_laudo_nem_dados (tests.test_sistema.TestSite.t
 test_ca28_transparencia_nao_expoe_duvidas_nem_nomes_de_maes (tests.test_sistema.TestSite.test_ca28_transparencia_nao_expoe_duvidas_nem_nomes_de_maes) ... ok
 test_ca29_todas_as_abas_renderizam (tests.test_sistema.TestSite.test_ca29_todas_as_abas_renderizam) ... ok
 test_ca30_aba_hoje_mostra_no_maximo_3_alertas (tests.test_sistema.TestSite.test_ca30_aba_hoje_mostra_no_maximo_3_alertas) ... ok
+test_ca36_quero_ajudar_mostra_formas_alem_do_dinheiro (tests.test_sistema.TestSite.test_ca36_quero_ajudar_mostra_formas_alem_do_dinheiro) ... ok
 test_ca35_site_estatico_sem_links_de_servidor (tests.test_sistema.TestVersaoOnline.test_ca35_site_estatico_sem_links_de_servidor) ... ok
 test_ca19_gasto_pelo_whatsapp_estoura_orcamento_e_alerta (tests.test_sistema.TestWhatsAppSimulado.test_ca19_gasto_pelo_whatsapp_estoura_orcamento_e_alerta) ... ok
 test_ca20_duvida_da_mae_vai_para_a_pauta_e_avisa_coordenacao (tests.test_sistema.TestWhatsAppSimulado.test_ca20_duvida_da_mae_vai_para_a_pauta_e_avisa_coordenacao) ... ok
@@ -35,6 +36,6 @@ test_ca23_nao_aceita_voluntaria_inativa_como_responsavel (tests.test_sistema.Tes
 test_ca24_relatorio_do_doador (tests.test_sistema.TestWhatsAppSimulado.test_ca24_relatorio_do_doador) ... ok
 
 ----------------------------------------------------------------------
-Ran 35 tests in 0.105s
+Ran 36 tests in 0.117s
 
 OK

@@ -19,8 +19,8 @@ class Alerta:
     origem: str
 
     def para_whatsapp(self):
-        icone = {"alta": "🔴", "media": "🟡", "baixa": "🔵"}[self.gravidade]
-        return f"{icone} *{self.titulo}*\n{self.detalhe}\n👉 {self.sugestao}"
+        icone = {"alta": "[URGENTE]", "media": "[ATENÇÃO]", "baixa": "[ACOMPANHAR]"}[self.gravidade]
+        return f"{icone} *{self.titulo}*\n{self.detalhe}\nO que fazer: {self.sugestao}"
 
 
 def riscos_iniciativas(iniciativas, hoje=HOJE):

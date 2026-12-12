@@ -187,7 +187,17 @@ class TestSite(unittest.TestCase):
 
     def test_ca26_contato_do_site_gera_alerta_no_whatsapp(self):
         self.app.registrar_contato("voluntaria", "Maria Teste", "(81) 90000-0000", "sei costurar")
-        self.assertIn("Maria Teste quer ser voluntária", self.app.zap.conversas["coordenadora"][-1]["texto"])
+        self.assertIn("Maria Teste quer ensinar ou ajudar nas oficinas", self.app.zap.conversas["coordenadora"][-1]["texto"])
+
+    def test_ca36_quero_ajudar_mostra_formas_alem_do_dinheiro(self):
+        # Dado o site Quando abro Quero ajudar Então vejo formas de ajudar que não são só financeiras, e a logo
+        p = self.app.quero_ajudar()
+        for forma in ("Divulgar a Juntas", "Doar materiais ou alimentos", "Dar uma palestra", "doação em dinheiro"):
+            self.assertIn(forma, p)
+        self.assertIn("Ajudar não é só doar dinheiro", p)
+        self.assertIn('src="/static/logo.png"', p)
+        self.app.registrar_contato("divulgacao", "Ana Teste", "(81) 90000-0001", "", "Uma vez por semana")
+        self.assertIn("Ana Teste quer divulgar a juntas. Tempo: uma vez por semana.", self.app.zap.conversas["coordenadora"][-1]["texto"])
 
     def test_ca27_acessibilidade_nao_pede_laudo_nem_dados(self):
         p = self.app.acessibilidade()
@@ -253,7 +263,8 @@ class TestVersaoOnline(unittest.TestCase):
             self.assertIn("whatsapp-coordenadora.html", nomes)
             for nome in nomes:
                 conteudo = (Path(pasta) / nome).read_text(encoding="utf-8")
-                self.assertIsNone(re.search(r'(href|action)="/', conteudo), nome)
+                self.assertIsNone(re.search(r'(href|action|src)="/', conteudo), nome)
+            self.assertTrue((Path(pasta) / "logo.png").exists())
 
 
 if __name__ == "__main__":

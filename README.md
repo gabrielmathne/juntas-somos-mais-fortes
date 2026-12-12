@@ -1,15 +1,15 @@
-# 💜 Juntas Somos Mais Fortes: gestão pelo WhatsApp
+# Juntas Somos Mais Fortes: gestão pelo WhatsApp
 
 **Hackathon Impacto Social, IA & Gestão de Projetos · Edição Piloto 2026 · Desafio 1 "Da intenção ao plano"**
 
-> ⚠️ **Todos os dados deste repositório são SINTÉTICOS (fictícios).** Não há nenhuma informação real da ONG, nenhuma chave de API, nenhum valor financeiro real e nenhum dado pessoal real. Os dados servem para demonstrar o que o sistema deve fazer e vai fazer.
+> **Todos os dados deste repositório são SINTÉTICOS (fictícios).** Não há nenhuma informação real da ONG, nenhuma chave de API, nenhum valor financeiro real e nenhum dado pessoal real. Os dados servem para demonstrar o que o sistema deve fazer e vai fazer.
 >
-> 🤖 **Projeto construído com programação orientada a IA.** Todo o código, os dados sintéticos complementares, os testes e a documentação foram gerados pelo **Claude Code** (Anthropic), conduzido pela equipe com o método **SDD (desenvolvimento orientado por especificação)**. O histórico real está em [`docs/prompts.md`](docs/prompts.md).
+> **Projeto construído com programação orientada a IA.** Todo o código, os dados sintéticos complementares, os testes e a documentação foram gerados pelo **Claude Code** (Anthropic), conduzido pela equipe com o método **SDD (desenvolvimento orientado por especificação)**. O histórico real está em [`docs/prompts.md`](docs/prompts.md).
 
-## ▶ Ver o protótipo agora (sem instalar nada)
-- **Online:** **https://gabrielmathne.github.io/juntas-somos-mais-fortes/**. O site é publicado automaticamente pelo GitHub Pages a cada push, depois que os **35 testes de aceite** passam ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
+## Ver o protótipo agora (sem instalar nada)
+- **Online:** **https://gabrielmathne.github.io/juntas-somos-mais-fortes/**. O site é publicado automaticamente pelo GitHub Pages a cada push, depois que os **36 testes de aceite** passam ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
 - **Sem internet:** baixe o repositório e abra [`site/index.html`](site/index.html) no navegador.
-- **Por onde começar:** [WhatsApp da coordenadora](site/whatsapp-coordenadora.html) → toque no botão verde ▶ para seguir a demonstração guiada. Depois veja o [painel da gestora](site/gestao-hoje.html) e a [transparência](site/transparencia.html).
+- **Por onde começar:** [WhatsApp da coordenadora](site/whatsapp-coordenadora.html) → toque no botão verde para seguir a demonstração guiada. Depois veja o [painel da gestora](site/gestao-hoje.html) e a [transparência](site/transparencia.html).
 
 > Na versão online, o WhatsApp é uma **demonstração guiada**: as respostas foram geradas pelo bot real do sistema e são reproduzidas passo a passo. Para conversar livremente, rode a versão completa (seção 3).
 
@@ -49,7 +49,7 @@ Abra **http://localhost:8000**.
 ```powershell
 python -m unittest -v
 ```
-Roda os **35 testes de aceite** da spec. A saída registrada está em [`docs/evidencias/testes_unittest.txt`](docs/evidencias/testes_unittest.txt).
+Roda os **36 testes de aceite** da spec. A saída registrada está em [`docs/evidencias/testes_unittest.txt`](docs/evidencias/testes_unittest.txt).
 
 ```powershell
 python scripts/gerar_dados_sinteticos.py
@@ -62,10 +62,10 @@ python scripts/gerar_site_estatico.py
 Gera a versão online estática em `site/`.
 
 ## 4. Roteiro da demo
-0. **Planejar conversando.** Vá em *WhatsApp → Coordenadora*, toque em `planejar` e responda às 5 perguntas usando o botão 💡 *Responder*, que traz as respostas da entrevista sintética. Sai a **matriz: missão, visão, objetivos e metas**, com o aviso de que as horas estimadas não batem com o cadastro. Responda `aprovar` e veja tudo em *Gestão → Planejamento*: objetivo → meta SMART → plano 5W2H → tarefas da semana.
+0. **Planejar conversando.** Vá em *WhatsApp → Coordenadora*, toque em `planejar` e responda às 5 perguntas usando o botão *Responder*, que traz as respostas da entrevista sintética. Sai a **matriz: missão, visão, objetivos e metas**, com o aviso de que as horas estimadas não batem com o cadastro. Responda `aprovar` e veja tudo em *Gestão → Planejamento*: objetivo → meta SMART → plano 5W2H → tarefas da semana.
 
 Depois, as 3 cenas da gestão do dia a dia:
-1. **O áudio da reunião vira ata.** Vá em *WhatsApp → Coordenadora* e clique em 🎙️ *Áudio da reunião de 09/12*. O sistema transcreve, lista 5 decisões e **alerta o que não bate**: as barracas estão sem responsável, o prazo do cartaz já venceu e a Carla está inativa. Responda `barracas: Gabriela` e a tarefa é atribuída.
+1. **O áudio da reunião vira ata.** Vá em *WhatsApp → Coordenadora* e clique em *Áudio da reunião de 09/12*. O sistema transcreve, lista 5 decisões e **alerta o que não bate**: as barracas estão sem responsável, o prazo do cartaz já venceu e a Carla está inativa. Responda `barracas: Gabriela` e a tarefa é atribuída.
 2. **Um gasto aparece no painel.** Envie `gastei 350 em barraca pra feira`. O sistema registra o gasto e avisa que o **orçamento da feira estourou**. Em *Transparência*, o valor já está atualizado.
 3. **A dúvida de uma mãe vira pauta.** Em *WhatsApp → Mãe*, envie uma dúvida. A mãe recebe acolhimento e convite para a palestra, a coordenadora recebe um aviso, e a dúvida aparece na **pauta da próxima reunião** em *Administração*.
 
@@ -89,7 +89,7 @@ A divisão foi definida no início e registrada nos briefings de cada frente. A 
   2. **Propose:** a equipe tomou as decisões em conversa com o agente, como stakeholder.
   3. **Review:** as regras foram registradas em [`docs/spec.md`](docs/spec.md).
   4. **Apply:** o agente implementou o código seguindo a spec.
-  5. **Evidência:** 35 testes Dado/Quando/Então, executados de verdade.
+  5. **Evidência:** 36 testes Dado/Quando/Então, executados de verdade.
 - **Princípio de projeto:** **números nunca vêm da IA.** Capacidade, custo por pessoa, orçamento e alertas são calculados por regras testadas. A IA, na versão real, só transcreve, interpreta e redige, e a ONG decide.
 - **Rastreabilidade:** cada critério da spec (`CA-xx`) tem um teste com o mesmo número em `tests/test_sistema.py`.
 
@@ -155,7 +155,7 @@ A lógica testada do protótipo (`app/nucleo/`) é a **especificação executáv
 ### 7.7 Roteiro de implantação
 1. Criar o projeto Firebase da ONG (região São Paulo), Firestore, Hosting e Authentication por telefone.
 2. Migrar os dados para o Firestore. O formato dos CSVs já serve de modelo para as coleções.
-3. Portar `app/nucleo/` para Cloud Functions, rodando os mesmos 35 critérios de aceite.
+3. Portar `app/nucleo/` para Cloud Functions, rodando os mesmos 36 critérios de aceite.
 4. Ligar o número do WhatsApp Business ao webhook e aprovar os modelos de mensagem.
 5. Publicar o site no Hosting e fazer o piloto com a coordenação por 4 semanas.
 
@@ -169,7 +169,7 @@ docs/            spec.md · prompts.md · charter.md · conformidade.md · custo
                  gestao-de-mudancas.md · acessibilidade-maes-neurodivergentes.md · evidencias/
 scripts/         gerador dos dados sintéticos complementares e da versão online (site/)
 site/            versão online estática (GitHub Pages), gerada a partir do código
-tests/           35 critérios de aceite (unittest)
+tests/           36 critérios de aceite (unittest)
 ```
 
 ## 9. Conformidade com o edital

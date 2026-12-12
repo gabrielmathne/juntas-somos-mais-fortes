@@ -65,7 +65,7 @@ def rota_para_arquivo(href):
 
 
 AVISO_ONLINE = ('<div class="faixa" style="background:#e9f7ef;color:#14532d;border-color:#bfe5cd">'
-                '🌐 Versão online para avaliação · gerada automaticamente do código · '
+                'Versão online para avaliação · gerada automaticamente do código · '
                 'o WhatsApp funciona como demonstração guiada</div>')
 
 
@@ -73,18 +73,19 @@ def estatizar(pagina_html):
     pagina_html = re.sub(r'href="(/[^"]*)"', lambda m: f'href="{rota_para_arquivo(m.group(1))}"', pagina_html)
     pagina_html = pagina_html.replace('href="/admin/entrar"', 'href="gestao-hoje.html"')
     pagina_html = pagina_html.replace('href="/admin/sair"', 'href="gestao.html"')
+    pagina_html = pagina_html.replace('src="/static/logo.png"', 'src="logo.png"')
     pagina_html = pagina_html.replace("<main>", AVISO_ONLINE + "<main>", 1)
     # formulário "Quero ajudar": envio simulado no navegador
     pagina_html = pagina_html.replace(
         '<form class="campos card" method="post" action="/quero-ajudar"',
-        '<form class="campos card" onsubmit="event.preventDefault();alert(\'Obrigada! 💜 Na versão online o envio é simulado. '
+        '<form class="campos card" onsubmit="event.preventDefault();alert(\'Obrigada! Na versão online o envio é simulado. '
         'No sistema completo, a coordenadora recebe este contato na hora pelo WhatsApp.\');this.reset();"')
     return pagina_html
 
 
 def bolhas(msgs):
     return "".join(
-        f'<div class="msg {m["de"]}">{negrito_zap(html.escape(m["texto"]))}<span class="h">{m["hora"]} ✓✓</span></div>'
+        f'<div class="msg {m["de"]}">{negrito_zap(html.escape(m["texto"]))}<span class="h">{m["hora"]} </span></div>'
         for m in msgs)
 
 
@@ -99,7 +100,7 @@ def gravar_roteiro(app):
             if isinstance(item, tuple):
                 audio = next(a for a in app.estado.audios if a["id"] == item[1])
                 zap.receber(persona, audio_id=item[1])
-                rotulo = "🎙️ " + audio["titulo"]
+                rotulo = "" + audio["titulo"]
             else:
                 zap.receber(persona, item)
                 rotulo = item if len(item) <= 70 else item[:67] + "…"
@@ -123,7 +124,7 @@ do sistema. Troque de pessoa na lista à esquerda.</p></div>
 <div class="zapapp">
  <div class="zaplista"><div class="titulo">Conversas</div>{lista}</div>
  <div class="zapchat">
-  <div class="zaptopo"><span class="av" style="font-size:22px">💜</span><div>Juntas Somos Mais Fortes<small>conversando com {html.escape(PERSONAS[persona])}</small></div></div>
+  <div class="zaptopo"><span class="av" style="font-size:22px"></span><div>Juntas Somos Mais Fortes<small>conversando com {html.escape(PERSONAS[persona])}</small></div></div>
   <div class="zapmsgs" id="msgs">{bolhas(iniciais[persona])}</div>
   <div class="sugestoes"><span class="rotulo" id="contador">Demonstração</span><span id="botoes"></span></div>
   <form class="zapform" id="form"><input id="campo" placeholder="Toque na sugestão acima para continuar a demonstração" autocomplete="off">
@@ -136,16 +137,16 @@ function hora(){{return new Date().toTimeString().slice(0,5)}}
 function rolar(){{msgs.scrollTop=msgs.scrollHeight}}
 function desenhar(){{
   if(i>=passos.length){{contador.textContent='Fim da demonstração desta conversa';
-    botoes.innerHTML='<button onclick="location.reload()">↺ Recomeçar</button> <a href="gestao-hoje.html"><button>Ver o painel da gestora →</button></a>';return}}
+    botoes.innerHTML='<button onclick="location.reload()">Recomeçar</button> <a href="gestao-hoje.html"><button>Ver o painel da gestora →</button></a>';return}}
   contador.textContent='Passo '+(i+1)+' de '+passos.length;
-  botoes.innerHTML='';const b=document.createElement('button');b.className='audio';b.textContent='▶ '+passos[i].rotulo;b.onclick=avancar;botoes.appendChild(b);
+  botoes.innerHTML='';const b=document.createElement('button');b.className='audio';b.textContent=''+passos[i].rotulo;b.onclick=avancar;botoes.appendChild(b);
 }}
 function avancar(){{
   const p=passos[i];const div=document.createElement('div');div.innerHTML=p.html;const filhos=[...div.children];
   if(filhos.length){{msgs.appendChild(filhos.shift());rolar()}}
   let atraso=700;filhos.forEach(f=>{{setTimeout(()=>{{msgs.appendChild(f);rolar()}},atraso);atraso+=700}});
   p.avisos.forEach(a=>setTimeout(()=>{{const n=document.createElement('div');n.className='msg bot';n.style.background='#fff7d6';
-    n.textContent='📲 Aviso enviado para a coordenadora: '+a.replace(/\\*/g,'');msgs.appendChild(n);rolar()}},atraso));
+    n.textContent='Aviso enviado para a coordenadora: '+a.replace(/\\*/g,'');msgs.appendChild(n);rolar()}},atraso));
   i++;setTimeout(desenhar,atraso);botoes.innerHTML='';
 }}
 document.getElementById('form').onsubmit=e=>{{e.preventDefault();if(i<passos.length)avancar();document.getElementById('campo').value=''}};
@@ -176,6 +177,7 @@ def gerar(saida):
     for nome, conteudo in arquivos.items():
         (saida / nome).write_text(conteudo, encoding="utf-8")
     (saida / ".nojekyll").write_text("", encoding="utf-8")
+    shutil.copy(RAIZ / "app" / "static" / "logo.png", saida / "logo.png")
     return sorted(arquivos)
 
 

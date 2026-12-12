@@ -114,6 +114,7 @@ Cada critério tem um teste com o mesmo número em `tests/test_sistema.py`.
 | 33 | Coordenadora escreve "planejar" | responde 5 perguntas (estima 30 h) | recebe a matriz e o aviso de que o cadastro mostra 56 h | RF-13, RN-01 |
 | 34 | Matriz em rascunho | coordenadora responde "aprovar" | status = aprovado | RF-13 |
 | 35 | Gerador da versão online | gero o site estático | todas as páginas existem e nenhum link aponta para o servidor | RF-14 |
+| 36 | Página Quero ajudar | abro a página | vejo formas de ajudar além do dinheiro e o aviso à coordenadora diz a forma e o tempo | RF-07 |
 
 ## 8. Decisões da equipe (stakeholder)
 1. O WhatsApp é o coração: sem app e sem login para mães e voluntárias.
