@@ -33,6 +33,7 @@ A ONG *Juntas Somos Mais Fortes* (perfil sintético, Recife/PE) apoia mulheres e
 - **RF-08** Receber pelo site o **contato de futura voluntária ou doador** e alertar a coordenadora no WhatsApp.
 - **RF-09** Exibir uma **página de acessibilidade e inclusão** sem pedir laudo ou dado pessoal.
 - **RF-10** Exibir **metas SMART** (rascunho para aprovação), derivadas das metas da equipe.
+- **RF-13** **Planejamento guiado:** 5 perguntas simples no WhatsApp geram a **matriz de planejamento estratégico** (missão, visão, objetivos e metas), desdobrada em metas SMART, planos de ação **5W2H a partir de template** e tarefas semanais. A coordenadora aprova.
 - **RF-12** Separar o painel da gestora e a transparência em **abas por assunto**, com uma visão inicial "Hoje" que mostra só o essencial.
 - **RF-11** Oferecer acesso administrativo **de demonstração** (um clique) e documentar a recuperação real em duas etapas pelo telefone.
 
@@ -107,6 +108,10 @@ Cada critério tem um teste com o mesmo número em `tests/test_sistema.py`.
 | 28 | Dúvidas registradas | abro a transparência | nenhuma dúvida aparece | INV-04 |
 | 29 | Painel da gestora e transparência em abas | abro cada aba | todas renderizam | RF-05/11 |
 | 30 | 18 alertas | a gestora abre a aba "Hoje" | vê só os 3 urgentes mais importantes | simplicidade |
+| 31 | Respostas da entrevista | gero a matriz | missão "Existimos para que nenhuma mulher…", visão com "o dobro de mulheres", 1º objetivo = oficinas ("oficinas primeiro"), todos com meta SMART | RF-13 |
+| 32 | Objetivo "oficinas" | desdobro | ≥ 1 ação 5W2H (com quem e quando) e ≥ 1 tarefa da semana | RF-13 |
+| 33 | Coordenadora escreve "planejar" | responde 5 perguntas (estima 30 h) | recebe a matriz e o aviso de que o cadastro mostra 56 h | RF-13, RN-01 |
+| 34 | Matriz em rascunho | coordenadora responde "aprovar" | status = aprovado | RF-13 |
 
 ## 8. Decisões da equipe (stakeholder)
 1. O WhatsApp é o coração: sem app e sem login para mães e voluntárias.

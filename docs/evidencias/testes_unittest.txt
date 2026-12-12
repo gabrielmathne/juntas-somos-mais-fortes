@@ -11,6 +11,10 @@ test_ca11_cada_100_reais_soma_100 (tests.test_sistema.TestFinanceiro.test_ca11_c
 test_ca12_custo_por_pessoa (tests.test_sistema.TestFinanceiro.test_ca12_custo_por_pessoa) ... ok
 test_ca13_saldo_e_entradas_menos_saidas (tests.test_sistema.TestFinanceiro.test_ca13_saldo_e_entradas_menos_saidas) ... ok
 test_ca14_formato_brl (tests.test_sistema.TestFinanceiro.test_ca14_formato_brl) ... ok
+test_ca31_matriz_gerada_da_entrevista (tests.test_sistema.TestPlanejamentoGuiado.test_ca31_matriz_gerada_da_entrevista) ... ok
+test_ca32_objetivo_desdobra_em_5w2h_e_tarefas (tests.test_sistema.TestPlanejamentoGuiado.test_ca32_objetivo_desdobra_em_5w2h_e_tarefas) ... ok
+test_ca33_planejar_pelo_whatsapp_com_5_perguntas (tests.test_sistema.TestPlanejamentoGuiado.test_ca33_planejar_pelo_whatsapp_com_5_perguntas) ... ok
+test_ca34_aprovar_plano (tests.test_sistema.TestPlanejamentoGuiado.test_ca34_aprovar_plano) ... ok
 test_ca06_cartaz_atrasado_17_dias (tests.test_sistema.TestRiscos.test_ca06_cartaz_atrasado_17_dias) ... ok
 test_ca07_iniciativa_concluida_nao_gera_alerta (tests.test_sistema.TestRiscos.test_ca07_iniciativa_concluida_nao_gera_alerta) ... ok
 test_ca08_encaminhamentos_soltos_nas_atas (tests.test_sistema.TestRiscos.test_ca08_encaminhamentos_soltos_nas_atas) ... ok
@@ -30,6 +34,6 @@ test_ca23_nao_aceita_voluntaria_inativa_como_responsavel (tests.test_sistema.Tes
 test_ca24_relatorio_do_doador (tests.test_sistema.TestWhatsAppSimulado.test_ca24_relatorio_do_doador) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.051s
+Ran 34 tests in 0.070s
 
 OK

@@ -18,7 +18,7 @@ Um sistema de gestão **simples**, em que o **WhatsApp é a interface**. A vers�
 
 | Quem | Manda pelo WhatsApp | Recebe pelo WhatsApp |
 |---|---|---|
-| **Coordenadora** | Áudio da reunião, gastos e doações em linguagem natural | Ata com responsáveis e prazos, **alertas do que não bate**, resumo da semana, pauta |
+| **Coordenadora** | `planejar` (5 perguntas que geram missão, visão, objetivos e metas), áudio da reunião, gastos e doações em linguagem natural | Ata com responsáveis e prazos, **alertas do que não bate**, resumo da semana, pauta |
 | **Voluntárias** | "minhas tarefas", "feito", "não vou poder" | Tarefas da semana e lembretes |
 | **Mães** | Dúvidas (anônimas) | Confirmação e convite para palestras. **A dúvida vai para a pauta da reunião** |
 | **Doadores** | "relatório" | Para onde foi cada R$ 100 e quanto custa atender cada pessoa |
@@ -42,14 +42,17 @@ Abra **http://localhost:8000**.
 ```powershell
 python -m unittest -v
 ```
-Roda os **30 testes de aceite** da spec. A saída registrada está em [`docs/evidencias/testes_unittest.txt`](docs/evidencias/testes_unittest.txt).
+Roda os **34 testes de aceite** da spec. A saída registrada está em [`docs/evidencias/testes_unittest.txt`](docs/evidencias/testes_unittest.txt).
 
 ```powershell
 python scripts/gerar_dados_sinteticos.py
 ```
 Regera os dados sintéticos complementares. A geração é determinística.
 
-## 4. Roteiro da demo: as 3 cenas
+## 4. Roteiro da demo
+0. **Planejar conversando.** Vá em *WhatsApp → Coordenadora*, toque em `planejar` e responda às 5 perguntas usando o botão 💡 *Responder*, que traz as respostas da entrevista sintética. Sai a **matriz: missão, visão, objetivos e metas**, com o aviso de que as horas estimadas não batem com o cadastro. Responda `aprovar` e veja tudo em *Gestão → Planejamento*: objetivo → meta SMART → plano 5W2H → tarefas da semana.
+
+Depois, as 3 cenas da gestão do dia a dia:
 1. **O áudio da reunião vira ata.** Vá em *WhatsApp → Coordenadora* e clique em 🎙️ *Áudio da reunião de 09/12*. O sistema transcreve, lista 5 decisões e **alerta o que não bate**: as barracas estão sem responsável, o prazo do cartaz já venceu e a Carla está inativa. Responda `barracas: Gabriela` e a tarefa é atribuída.
 2. **Um gasto aparece no painel.** Envie `gastei 350 em barraca pra feira`. O sistema registra o gasto e avisa que o **orçamento da feira estourou**. Em *Transparência*, o valor já está atualizado.
 3. **A dúvida de uma mãe vira pauta.** Em *WhatsApp → Mãe*, envie uma dúvida. A mãe recebe acolhimento e convite para a palestra, a coordenadora recebe um aviso, e a dúvida aparece na **pauta da próxima reunião** em *Administração*.
@@ -74,7 +77,7 @@ A divisão foi definida no início e registrada nos briefings de cada frente. A 
   2. **Propose:** a equipe tomou as decisões em conversa com o agente, como stakeholder.
   3. **Review:** as regras foram registradas em [`docs/spec.md`](docs/spec.md).
   4. **Apply:** o agente implementou o código seguindo a spec.
-  5. **Evidência:** 30 testes Dado/Quando/Então, executados de verdade.
+  5. **Evidência:** 34 testes Dado/Quando/Então, executados de verdade.
 - **Princípio de projeto:** **números nunca vêm da IA.** Capacidade, custo por pessoa, orçamento e alertas são calculados por regras testadas. A IA, na versão real, só transcreve, interpreta e redige, e a ONG decide.
 - **Rastreabilidade:** cada critério da spec (`CA-xx`) tem um teste com o mesmo número em `tests/test_sistema.py`.
 
@@ -140,7 +143,7 @@ A lógica testada do protótipo (`app/nucleo/`) é a **especificação executáv
 ### 7.7 Roteiro de implantação
 1. Criar o projeto Firebase da ONG (região São Paulo), Firestore, Hosting e Authentication por telefone.
 2. Migrar os dados para o Firestore. O formato dos CSVs já serve de modelo para as coleções.
-3. Portar `app/nucleo/` para Cloud Functions, rodando os mesmos 30 critérios de aceite.
+3. Portar `app/nucleo/` para Cloud Functions, rodando os mesmos 34 critérios de aceite.
 4. Ligar o número do WhatsApp Business ao webhook e aprovar os modelos de mensagem.
 5. Publicar o site no Hosting e fazer o piloto com a coordenação por 4 semanas.
 
@@ -150,11 +153,15 @@ app/
   nucleo/        regras testáveis: dados, indicadores, financeiro, riscos, atas, whatsapp
   web.py         site + WhatsApp simulado (servidor da biblioteca padrão)
 dados/           CSVs sintéticos do desafio + sintéticos complementares (ver dados/LEIAME.md)
-docs/            spec.md · prompts.md · charter.md · acessibilidade-maes-neurodivergentes.md · evidencias/
+docs/            spec.md · prompts.md · charter.md · conformidade.md · custos-e-sustentabilidade.md
+                 gestao-de-mudancas.md · acessibilidade-maes-neurodivergentes.md · evidencias/
 scripts/         gerador determinístico dos dados sintéticos complementares
-tests/           30 critérios de aceite (unittest)
+tests/           34 critérios de aceite (unittest)
 ```
 
-## 9. Licenças
+## 9. Conformidade com o edital
+A checagem item a item das regras, dos critérios de avaliação e dos requisitos do Desafio 01 está em [`docs/conformidade.md`](docs/conformidade.md). Custos: [`docs/custos-e-sustentabilidade.md`](docs/custos-e-sustentabilidade.md). Implantação: [`docs/gestao-de-mudancas.md`](docs/gestao-de-mudancas.md).
+
+## 10. Licenças
 - **Código:** [MIT](LICENSE).
 - **Documentação** (`docs/`, README e textos do site): [CC BY 4.0](docs/LICENCA-DOCUMENTACAO.md).
