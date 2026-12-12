@@ -28,6 +28,6 @@ test_ca23_nao_aceita_voluntaria_inativa_como_responsavel (tests.test_sistema.Tes
 test_ca24_relatorio_do_doador (tests.test_sistema.TestWhatsAppSimulado.test_ca24_relatorio_do_doador) ... ok
 
 ----------------------------------------------------------------------
-Ran 28 tests in 0.048s
+Ran 28 tests in 0.076s
 
 OK

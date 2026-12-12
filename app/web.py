@@ -4,6 +4,7 @@ Servidor só com a biblioteca padrão do Python: nenhuma dependência, nenhum cu
 Rodar:  python -m app.web   e abrir http://localhost:8000
 """
 import html
+import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -58,6 +59,11 @@ def pagina(titulo, corpo):
 <main>{corpo}</main>
 <footer>Código MIT · Documentação CC BY 4.0 · Hackathon Impacto Social, IA &amp; Gestão de Projetos 2026</footer>
 </body></html>"""
+
+
+def negrito_zap(texto):
+    """*texto* (negrito do WhatsApp) -> <b>texto</b>. Recebe texto já escapado."""
+    return re.sub(r"\*([^*\n]+)\*", r"<b>\1</b>", texto)
 
 
 def barra(rotulo, valor, maximo, texto, classe=""):
@@ -307,7 +313,7 @@ confirma a troca. Nenhuma biometria é guardada. No protótipo não há senha ne
     def whatsapp(self, persona):
         persona = persona if persona in PERSONAS else "coordenadora"
         abas = "".join(f'<a class="{"on" if p == persona else ""}" href="/whatsapp?p={p}">{e(n)}</a>' for p, n in PERSONAS.items())
-        msgs = "".join(f'<div class="msg {m["de"]}">{e(m["texto"])}<span class="h">{m["hora"]}</span></div>'
+        msgs = "".join(f'<div class="msg {m["de"]}">{negrito_zap(e(m["texto"]))}<span class="h">{m["hora"]}</span></div>'
                        for m in self.zap.conversas[persona])
         rapidas = "".join(
             f'<form method="post" action="/whatsapp" style="display:inline"><input type="hidden" name="p" value="{persona}">'
