@@ -1,0 +1,19 @@
+id,nome,papel,horas_semana_disponiveis,habilidades,ativa,turno_preferido
+V01,Ana Paula Souza,voluntária,3,acolhimento; divulgação,sim,varia
+V02,Bianca Lima,voluntária,8,informática; acolhimento,sim,noite
+V03,Carla Ferreira,voluntária,0,acolhimento; informática,não,fim de semana
+V04,Daniela Alves,voluntária,8,acolhimento; costura,sim,varia
+V05,Elaine Barbosa,voluntária,4,eventos; contabilidade básica,sim,varia
+V06,Fernanda Rocha,voluntária,1,artesanato; eventos,sim,varia
+V07,Gabriela Melo,voluntária,4,eventos; costura,sim,manhã
+V08,Helena Cavalcanti,facilitadora de oficina,,fotografia; artesanato,sim,tarde
+V09,Isabela Nascimento,voluntária,3,acolhimento; informática,sim,tarde
+V10,Juliana Araújo,voluntária,3,informática; acolhimento,sim,manhã
+V11,Kátia Gomes,voluntária,2,acolhimento; culinária,sim,varia
+V12,Larissa Pereira,voluntária,8,informática; costura,sim,noite
+V13,Mariana Ribeiro,voluntária,0,informática; eventos,não,manhã
+V14,Natália Santana,voluntária,6,divulgação; artesanato,sim,manhã
+V15,Patrícia Moura,voluntária,2,artesanato; informática,sim,fim de semana
+V16,Renata Dias,voluntária,3,acolhimento; contabilidade básica,sim,varia
+V17,Sabrina Freitas,facilitadora de oficina,1,acolhimento; artesanato,sim,fim de semana
+V18,Tatiane Teixeira,voluntária,0,fotografia; acolhimento,não,noite

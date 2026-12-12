@@ -1,0 +1,33 @@
+test_ca15_extrai_responsaveis_e_prazos (tests.test_sistema.TestAtaPorAudio.test_ca15_extrai_responsaveis_e_prazos) ... ok
+test_ca16_alertas_do_que_nao_bate (tests.test_sistema.TestAtaPorAudio.test_ca16_alertas_do_que_nao_bate) ... ok
+test_ca17_gasto_citado_no_audio (tests.test_sistema.TestAtaPorAudio.test_ca17_gasto_citado_no_audio) ... ok
+test_ca18_ata_nao_altera_dados_de_origem (tests.test_sistema.TestAtaPorAudio.test_ca18_ata_nao_altera_dados_de_origem) ... ok
+test_ca01_capacidade_soma_apenas_ativas_e_hora_vazia_vale_zero (tests.test_sistema.TestCapacidadeEIndicadores.test_ca01_capacidade_soma_apenas_ativas_e_hora_vazia_vale_zero) ... ok
+test_ca02_linha_base_ignora_mes_sem_registro (tests.test_sistema.TestCapacidadeEIndicadores.test_ca02_linha_base_ignora_mes_sem_registro) ... ok
+test_ca03_alerta_de_horas_nao_informadas (tests.test_sistema.TestCapacidadeEIndicadores.test_ca03_alerta_de_horas_nao_informadas) ... ok
+test_ca04_sobrecarga_de_voluntaria (tests.test_sistema.TestCapacidadeEIndicadores.test_ca04_sobrecarga_de_voluntaria) ... ok
+test_ca05_substituta_compartilha_habilidade_e_tem_horas (tests.test_sistema.TestCapacidadeEIndicadores.test_ca05_substituta_compartilha_habilidade_e_tem_horas) ... ok
+test_ca11_cada_100_reais_soma_100 (tests.test_sistema.TestFinanceiro.test_ca11_cada_100_reais_soma_100) ... ok
+test_ca12_custo_por_pessoa (tests.test_sistema.TestFinanceiro.test_ca12_custo_por_pessoa) ... ok
+test_ca13_saldo_e_entradas_menos_saidas (tests.test_sistema.TestFinanceiro.test_ca13_saldo_e_entradas_menos_saidas) ... ok
+test_ca14_formato_brl (tests.test_sistema.TestFinanceiro.test_ca14_formato_brl) ... ok
+test_ca06_cartaz_atrasado_17_dias (tests.test_sistema.TestRiscos.test_ca06_cartaz_atrasado_17_dias) ... ok
+test_ca07_iniciativa_concluida_nao_gera_alerta (tests.test_sistema.TestRiscos.test_ca07_iniciativa_concluida_nao_gera_alerta) ... ok
+test_ca08_encaminhamentos_soltos_nas_atas (tests.test_sistema.TestRiscos.test_ca08_encaminhamentos_soltos_nas_atas) ... ok
+test_ca09_meta_irrealista (tests.test_sistema.TestRiscos.test_ca09_meta_irrealista) ... ok
+test_ca10_alertas_ordenados_por_gravidade_e_todos_com_sugestao (tests.test_sistema.TestRiscos.test_ca10_alertas_ordenados_por_gravidade_e_todos_com_sugestao) ... ok
+test_ca25_paginas_renderizam (tests.test_sistema.TestSite.test_ca25_paginas_renderizam) ... ok
+test_ca26_contato_do_site_gera_alerta_no_whatsapp (tests.test_sistema.TestSite.test_ca26_contato_do_site_gera_alerta_no_whatsapp) ... ok
+test_ca27_acessibilidade_nao_pede_laudo_nem_dados (tests.test_sistema.TestSite.test_ca27_acessibilidade_nao_pede_laudo_nem_dados) ... ok
+test_ca28_transparencia_nao_expoe_duvidas_nem_nomes_de_maes (tests.test_sistema.TestSite.test_ca28_transparencia_nao_expoe_duvidas_nem_nomes_de_maes) ... ok
+test_ca19_gasto_pelo_whatsapp_estoura_orcamento_e_alerta (tests.test_sistema.TestWhatsAppSimulado.test_ca19_gasto_pelo_whatsapp_estoura_orcamento_e_alerta) ... ok
+test_ca20_duvida_da_mae_vai_para_a_pauta_e_avisa_coordenacao (tests.test_sistema.TestWhatsAppSimulado.test_ca20_duvida_da_mae_vai_para_a_pauta_e_avisa_coordenacao) ... ok
+test_ca21_ausencia_de_voluntaria_sugere_substituta (tests.test_sistema.TestWhatsAppSimulado.test_ca21_ausencia_de_voluntaria_sugere_substituta) ... ok
+test_ca22_atribuir_responsavel_apos_audio (tests.test_sistema.TestWhatsAppSimulado.test_ca22_atribuir_responsavel_apos_audio) ... ok
+test_ca23_nao_aceita_voluntaria_inativa_como_responsavel (tests.test_sistema.TestWhatsAppSimulado.test_ca23_nao_aceita_voluntaria_inativa_como_responsavel) ... ok
+test_ca24_relatorio_do_doador (tests.test_sistema.TestWhatsAppSimulado.test_ca24_relatorio_do_doador) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.048s
+
+OK
