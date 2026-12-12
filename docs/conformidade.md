@@ -7,7 +7,7 @@
 |---|---|---|
 | **1. Todo código gerado por IA**, com evidência em `docs/prompts.md` | ✅ Atendida | Todo código, script, dado sintético complementar e configuração foi gerado pelo Claude Code. O histórico real está em [`prompts.md`](prompts.md). |
 | **2. Somente dados sintéticos** (LGPD) | ✅ Atendida | Dados do desafio + dados criados pela equipe, todos fictícios ([`dados/LEIAME.md`](../dados/LEIAME.md)). Nenhuma chave de API, nenhum dado pessoal real. O site avisa em todas as páginas. |
-| **3. Entregáveis completos:** repositório **público** no GitHub com `docs/spec.md`, `docs/prompts.md` e `docs/charter.md` | ⚠️ Arquivos prontos; **falta publicar** | [`spec.md`](spec.md), [`prompts.md`](prompts.md), [`charter.md`](charter.md). **Ação da equipe:** criar o repositório público (a partir do template oficial, se exigido) e fazer o push antes das 15h. |
+| **3. Entregáveis completos:** repositório **público** no GitHub com `docs/spec.md`, `docs/prompts.md` e `docs/charter.md` | ✅ Publicado | [`spec.md`](spec.md), [`prompts.md`](prompts.md), [`charter.md`](charter.md). Repositório público: https://github.com/gabrielmathne/juntas-somos-mais-fortes · site: https://gabrielmathne.github.io/juntas-somos-mais-fortes/ |
 | **4. Prazo improrrogável:** formulário com o link do repositório **entre 15h00 e 15h05** | ⏰ Ação da equipe | Enviar o link no formulário exatamente nessa janela. |
 | Desclassificação: fora do prazo, incompleta ou plágio | ✅ Cuidado tomado | Solução original, sem reaproveitar o código didático do webinar (DoaCerto). Os três arquivos obrigatórios existem. |
 
