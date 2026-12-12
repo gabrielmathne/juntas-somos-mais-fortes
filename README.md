@@ -7,7 +7,7 @@
 > 🤖 **Projeto construído com programação orientada a IA.** Todo o código, os dados sintéticos complementares, os testes e a documentação foram gerados pelo **Claude Code** (Anthropic), conduzido pela equipe com o método **SDD (desenvolvimento orientado por especificação)**. O histórico real está em [`docs/prompts.md`](docs/prompts.md).
 
 ## ▶ Ver o protótipo agora (sem instalar nada)
-- **Online:** **https://SEU-USUARIO.github.io/juntas-somos-mais-fortes/** (troque `SEU-USUARIO` pelo usuário ou organização do GitHub). O site é publicado automaticamente pelo GitHub Pages a cada push, depois que os **35 testes de aceite** passam ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
+- **Online:** **https://gabrielmathne.github.io/juntas-somos-mais-fortes/**. O site é publicado automaticamente pelo GitHub Pages a cada push, depois que os **35 testes de aceite** passam ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
 - **Sem internet:** baixe o repositório e abra [`site/index.html`](site/index.html) no navegador.
 - **Por onde começar:** [WhatsApp da coordenadora](site/whatsapp-coordenadora.html) → toque no botão verde ▶ para seguir a demonstração guiada. Depois veja o [painel da gestora](site/gestao-hoje.html) e a [transparência](site/transparencia.html).
 
