@@ -17,10 +17,13 @@
 | 9 | Stack mais adequada, documentar que foi feito por IA. Admin por clique. Verificação facial em 2 etapas? (pediu prós e contras) | Analisou a verificação facial. Prós: sem senha, difícil de compartilhar, gesto familiar. Contras: biometria é dado sensível pela LGPD, custo, exclusão de celulares simples, ponto único de falha, impossível de demonstrar com honestidade. Recomendou duas etapas pelo telefone + segunda administradora. | Conversa |
 | 10 | "Vamos manter da maneira que gere menos custo, duas etapas com o número de telefone. Vamos começar!" | **Construção:** (a) gerador determinístico de dados sintéticos; (b) núcleo de regras (`dados`, `indicadores`, `financeiro`, `riscos`, `atas`); (c) bot do WhatsApp simulado com 4 perfis; (d) site com 5 áreas; (e) 28 testes Dado/Quando/Então; (f) documentação. | Commits do repositório; `docs/evidencias/testes_unittest.txt` (28 testes OK) |
 | 11 | "As informações estão muito carregadas; precisamos de dados mais segregados e visão mais limpa, ainda mais para a gestora." | Separou o painel da gestora em abas (Hoje, Alertas, Equipe, Dinheiro, Metas, Reuniões) e a transparência em abas (Resumo, Projetos, Metas, Atendimentos). A aba "Hoje" mostra 4 números e só 3 alertas. Os alertas foram agrupados por gravidade e o histórico ficou recolhido. Acrescentou os testes CA-29 e CA-30. | 30 testes OK; telas conferidas no navegador |
+| 12 | "Onde está a simulação do WhatsApp?" | Mostrou a tela `/whatsapp` no navegador e explicou os perfis, os atalhos e o roteiro do pitch. | Conversa |
+| 13 | Usar o **Firebase** na versão real, pelo baixo custo, pelas integrações diretas do Google e pela escalabilidade. | Reescreveu a seção "Aplicação real" do README: mapa protótipo → Firebase, WhatsApp por webhook em Cloud Functions, Claude via Functions com Secret Manager, login por telefone no Firebase Auth, Security Rules e App Check, custos do plano Blaze e roteiro de implantação. Ajustou spec e charter. | README, seção 7 |
 
 ## Decisões que o agente **não** tomou sozinho
 - Uso de dados financeiros sintéticos criados pela equipe: autorizado no pedido 8.
 - Troca do IBM Bob por Claude Code e Codex: decisão da equipe no pedido 4.
+- Firebase como plataforma da versão real: decisão da equipe no pedido 13.
 - Recuperação de acesso por telefone em vez de biometria facial: decisão da equipe no pedido 10, após a análise de prós e contras.
 - As metas SMART são **rascunho para aprovação da ONG**. A IA sugere e a ONG decide.
 

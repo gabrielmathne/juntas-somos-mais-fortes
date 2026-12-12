@@ -60,6 +60,8 @@ A ONG *Juntas Somos Mais Fortes* (perfil sintético, Recife/PE) apoia mulheres e
 
 ## 6. Escopo
 **Entra hoje:** site com 5 áreas + WhatsApp simulado com 4 perfis + 3 cenas de demo + alertas + transparência + testes.
+**Plataforma da versão real:** Firebase (Firestore, Cloud Functions, Cloud Storage, Hosting, Authentication por telefone, Secret Manager). As regras e os critérios de aceite desta spec são o contrato a ser mantido na migração.
+
 **Não entra hoje (roadmap):**
 - WhatsApp real (Cloud API);
 - transcrição e LLM reais;
@@ -113,4 +115,5 @@ Cada critério tem um teste com o mesmo número em `tests/test_sistema.py`.
 4. 100% dos dados sintéticos, sem chaves de API.
 5. Acesso administrativo por clique na demo. Na versão real, duas etapas pelo telefone, pelo menor custo.
 6. As dúvidas das mães vão para a pauta da reunião.
-7. Linguagem respeitosa: "pessoa no espectro autista", "criança neurodivergente", "criança com TEA".
+7. A versão real será construída no Firebase, pelo baixo custo, pelas integrações diretas do Google e pela escalabilidade.
+8. Linguagem respeitosa: "pessoa no espectro autista", "criança neurodivergente", "criança com TEA".
