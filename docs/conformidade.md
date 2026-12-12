@@ -8,7 +8,7 @@
 | **1. Todo código gerado por IA**, com evidência em `docs/prompts.md` | Atendida | Todo código, script, dado sintético complementar e configuração foi gerado pelo Claude Code. O histórico real está em [`prompts.md`](prompts.md). |
 | **2. Somente dados sintéticos** (LGPD) | Atendida | Dados do desafio + dados criados pela equipe, todos fictícios ([`dados/LEIAME.md`](../dados/LEIAME.md)). Nenhuma chave de API, nenhum dado pessoal real. O site avisa em todas as páginas. |
 | **3. Entregáveis completos:** repositório **público** no GitHub com `docs/spec.md`, `docs/prompts.md` e `docs/charter.md` | Publicado | [`spec.md`](spec.md), [`prompts.md`](prompts.md), [`charter.md`](charter.md). Repositório público: https://github.com/gabrielmathne/juntas-somos-mais-fortes · site: https://gabrielmathne.github.io/juntas-somos-mais-fortes/ |
-| **4. Prazo improrrogável:** formulário com o link do repositório **entre 15h00 e 15h05** | ⏰ Ação da equipe | Enviar o link no formulário exatamente nessa janela. |
+| **4. Prazo improrrogável:** formulário com o link do repositório **entre 15h00 e 15h05** | Ação da equipe | Enviar o link no formulário exatamente nessa janela. |
 | Desclassificação: fora do prazo, incompleta ou plágio | Cuidado tomado | Solução original, sem reaproveitar o código didático do webinar (DoaCerto). Os três arquivos obrigatórios existem. |
 
 ## 2. Requisitos do Desafio 01 (Planejamento estratégico e gestão de projetos)
@@ -18,7 +18,7 @@
 | **2.** Converter grandes objetivos em **planos de ação visuais e tarefas semanais**, a partir de **templates** | Aba **Planejamento**: objetivo → meta SMART → plano **5W2H** (template de `modelos_plano_acao.csv`) → tarefas da semana. Aba **Equipe**: plano semanal com responsável, dia e horas. Teste CA-32. |
 | **3.** **Design simplificado** para quem tem pouca familiaridade com tecnologia | WhatsApp como interface, sem app e sem senha. Painel em abas, com a tela "Hoje" mostrando 4 números e 3 alertas. Linguagem simples, sem jargão. Teste CA-30. |
 | **4.** **Centralizar atas, metas e relatórios de atendimento** em um único painel | Painel da gestora: abas **Reuniões** (atas e pauta), **Metas**, **Atendimentos** (relatórios de 2026), **Alertas**, **Dinheiro** e **Equipe**. Teste CA-29. |
-| Extra do PDF do desafio: **alertas de risco** com sugestão | 18 regras de alerta, todas com sugestão (CA-06 a CA-10, CA-16, CA-19). |
+| Extra do PDF do desafio: **alertas de risco** com sugestão | Alertas gerados por regras testadas (18 no cenário de hoje), todos com sugestão do que fazer (CA-06 a CA-10, CA-16, CA-19). |
 | Extra do PDF do desafio: **captação por texto ou áudio** | Áudio da reunião → ata com responsáveis, prazos e alertas (CA-15 a CA-18, CA-22). |
 | Extra do PDF do desafio: **checar as horas reais da equipe** | Capacidade de 56 h × plano semanal. A 5ª pergunta do planejamento compara a estimativa com o cadastro (CA-01, CA-04, CA-33). |
 

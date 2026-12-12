@@ -76,6 +76,11 @@ def mensal(lancamentos):
     return dict(sorted(saida.items()))
 
 
+def pct(valor):
+    """Percentual no formato brasileiro: 96,8 · 50."""
+    return f"{valor:.1f}".replace(".0", "").replace(".", ",") if valor is not None else "?"
+
+
 def brl(valor):
     s = f"{valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     return f"R$ {s}"

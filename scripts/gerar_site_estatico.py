@@ -100,7 +100,7 @@ def gravar_roteiro(app):
             if isinstance(item, tuple):
                 audio = next(a for a in app.estado.audios if a["id"] == item[1])
                 zap.receber(persona, audio_id=item[1])
-                rotulo = "" + audio["titulo"]
+                rotulo = audio["titulo"]
             else:
                 zap.receber(persona, item)
                 rotulo = item if len(item) <= 70 else item[:67] + "…"

@@ -57,6 +57,8 @@ def _valor(texto):
     return float(m.group(1).replace(",", ".")) if m else None
 
 
+SAUDACAO = re.compile(r"^\s*(oi+|ol[aá]|bom dia|boa tarde|boa noite|tudo bem)[\s!?.,]*$", re.IGNORECASE)
+
 class WhatsAppSimulado:
     def __init__(self, estado):
         self.estado = estado
@@ -190,7 +192,7 @@ class WhatsAppSimulado:
         if self.pendentes_sem_dono:
             exemplo = self.pendentes_sem_dono[0]["tarefa"].split()[0].lower()
             return self._bot("coordenadora", f"Quem assume? Responda assim: *{exemplo}: Nome*")
-        return self._bot("coordenadora", "Ata salva no painel. ")
+        return self._bot("coordenadora", "Ata salva no painel.")
 
     def _atribuir(self, trecho, nome):
         alvo = next((e for e in self.pendentes_sem_dono if _norm(trecho) in _norm(e["tarefa"])), None)
@@ -220,7 +222,7 @@ class WhatsAppSimulado:
         s = financeiro.situacao_orcamento(self.estado.lancamentos, self.estado.orcamento).get(projeto)
         msg = f"Gasto de {financeiro.brl(valor)} registrado em *{projeto}* ({categoria})."
         if s:
-            msg += f"\nO projeto já usou {s['percentual']}% do orçamento do ano ({financeiro.brl(s['gasto'])} de {financeiro.brl(s['orcado'])})."
+            msg += f"\nO projeto já usou {financeiro.pct(s['percentual'])}% do orçamento do ano ({financeiro.brl(s['gasto'])} de {financeiro.brl(s['orcado'])})."
         self._bot("coordenadora", msg)
         for a in riscos.riscos_financeiros(self.estado.lancamentos, self.estado.orcamento):
             if projeto in a.titulo and a.gravidade == "alta":
@@ -238,7 +240,7 @@ class WhatsAppSimulado:
         tot = financeiro.totais(self.estado.lancamentos)
         altos = [a for a in riscos.todos(self.estado) if a.gravidade == "alta"]
         return (f"*Resumo da semana*\n"
-                f"• {len(self.estado.plano_semanal)} tarefas, {oc['demanda']:.0f} h de {oc['capacidade']:.0f} h da equipe ({oc['percentual']}%)\n"
+                f"• {len(self.estado.plano_semanal)} tarefas, {oc['demanda']:.0f} h de {oc['capacidade']:.0f} h da equipe ({financeiro.pct(oc['percentual'])}%)\n"
                 f"• Saldo do ano: {financeiro.brl(tot['saldo'])}\n"
                 f"• {len(altos)} alertas urgentes · {len(self.estado.duvidas)} dúvidas das mães na pauta\n"
                 f"• Próxima reunião: {PROXIMA_REUNIAO:%d/%m}")
@@ -270,14 +272,17 @@ class WhatsAppSimulado:
                 x["status"] = "concluído"
             return self._bot("voluntaria", "Que ótimo! Marquei como concluído. Obrigada!")
         if not minhas:
-            return self._bot("voluntaria", "Você não tem tarefas esta semana. ")
+            return self._bot("voluntaria", "Você não tem tarefas esta semana.")
         lista = "\n".join(f"• {x['tarefa']}: {x['dia'][8:]}/{x['dia'][5:7]} ({x['horas']} h)" for x in minhas)
         return self._bot("voluntaria", f"Suas tarefas da semana:\n{lista}")
 
     # --------------------------------------------------------------- mãe
     def _mae(self, texto, audio_id):
         if not texto.strip():
-            return self._bot("mae", "Pode escrever sua dúvida. ")
+            return self._bot("mae", "Pode escrever sua dúvida.")
+        if SAUDACAO.match(texto):
+            return self._bot("mae", "Oi! Pode mandar sua dúvida do seu jeito, por escrito ou por áudio. "
+                                    "Ela vai para a próxima reunião da equipe, sem o seu nome.")
         tema = _classificar(texto, TEMA_POR_PALAVRA, "outros")
         self.estado.duvidas.append({"data": HOJE.isoformat(), "tema": tema, "duvida": texto, "status": "na pauta"})
         self.notificar_coordenadora(f"Nova dúvida de mãe (anônima) sobre *{tema}*. Já entrou na pauta de {PROXIMA_REUNIAO:%d/%m}.")

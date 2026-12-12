@@ -85,7 +85,7 @@ def verificar_ata(ata, voluntarias, hoje=HOJE):
         if not e["responsavel"]:
             alertas.append(Alerta("alta", f"Sem responsável: {e['tarefa']}",
                                   "Foi decidido na reunião, mas ninguém ficou de fazer.",
-                                  "Responda com o nome de quem assume. Ex.: 'barracas: Gabriela'.", "ata (áudio)"))
+                                  f"Responda com o nome de quem assume. Ex.: '{e['tarefa'].split()[0].lower()}: Gabriela'.", "ata (áudio)"))
             continue
         if e["prazo"] and e["prazo"] < hoje:
             dias = (hoje - e["prazo"]).days

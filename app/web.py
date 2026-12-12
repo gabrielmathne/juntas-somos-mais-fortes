@@ -577,7 +577,7 @@ Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
             sugestoes.append(botao("cancelar").replace("{rot}", "cancelar"))
         else:
             if persona == "coordenadora":
-                sugestoes += [botao(a["id"], "audio", "audio").replace("{rot}", "" + e(a["titulo"])) for a in self.estado.audios]
+                sugestoes += [botao(a["id"], "audio", "audio").replace("{rot}", e(a["titulo"])) for a in self.estado.audios]
                 if self.zap.pendentes_sem_dono:
                     alvo = self.zap.pendentes_sem_dono[0]["tarefa"].split()[0].lower()
                     sugestoes.append(botao(f"{alvo}: Gabriela").replace("{rot}", e(f"{alvo}: Gabriela")))

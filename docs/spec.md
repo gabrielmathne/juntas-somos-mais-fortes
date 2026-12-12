@@ -30,7 +30,7 @@ A ONG *Juntas Somos Mais Fortes* (perfil sintético, Recife/PE) apoia mulheres e
 - **RF-05** Mostrar a **transparência** pública: totais, cada R$ 100, custo por pessoa, orçamento por projeto, origem das entradas, categorias de gasto, metas e atendimentos.
 - **RF-06** Registrar **dúvidas das mães** de forma anônima e incluí-las na **pauta da próxima reunião**.
 - **RF-07** Avisar a coordenadora sobre **ausência de voluntária**, sugerindo substituta.
-- **RF-08** Receber pelo site o **contato de futura voluntária ou doador** e alertar a coordenadora no WhatsApp.
+- **RF-08** Receber pelo site o **contato de quem quer ajudar**, mostrando as formas que vão além do dinheiro (oficinas, palestras, divulgação, materiais, espaço, trabalho profissional, doação), e alertar a coordenadora no WhatsApp.
 - **RF-09** Exibir uma **página de acessibilidade e inclusão** sem pedir laudo ou dado pessoal.
 - **RF-10** Exibir **metas SMART** (rascunho para aprovação), derivadas das metas da equipe.
 - **RF-13** **Planejamento guiado:** 5 perguntas simples no WhatsApp geram a **matriz de planejamento estratégico** (missão, visão, objetivos e metas), desdobrada em metas SMART, planos de ação **5W2H a partir de template** e tarefas semanais. A coordenadora aprova.
@@ -114,7 +114,7 @@ Cada critério tem um teste com o mesmo número em `tests/test_sistema.py`.
 | 33 | Coordenadora escreve "planejar" | responde 5 perguntas (estima 30 h) | recebe a matriz e o aviso de que o cadastro mostra 56 h | RF-13, RN-01 |
 | 34 | Matriz em rascunho | coordenadora responde "aprovar" | status = aprovado | RF-13 |
 | 35 | Gerador da versão online | gero o site estático | todas as páginas existem e nenhum link aponta para o servidor | RF-14 |
-| 36 | Página Quero ajudar | abro a página | vejo formas de ajudar além do dinheiro e o aviso à coordenadora diz a forma e o tempo | RF-07 |
+| 36 | Página Quero ajudar | abro a página | vejo formas de ajudar além do dinheiro e o aviso à coordenadora diz a forma e o tempo | RF-08 |
 
 ## 8. Decisões da equipe (stakeholder)
 1. O WhatsApp é o coração: sem app e sem login para mães e voluntárias.

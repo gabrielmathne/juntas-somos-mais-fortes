@@ -93,7 +93,7 @@ def riscos_equipe(voluntarias, plano_semanal):
     oc = indicadores.ocupacao(voluntarias, plano_semanal)
     if oc["percentual"] is not None and oc["percentual"] > LIMITE_OCUPACAO:
         alertas.append(Alerta("alta", "Equipe no limite",
-                              f"A semana exige {oc['demanda']:.0f} h de {oc['capacidade']:.0f} h ({oc['percentual']}%).",
+                              f"A semana exige {oc['demanda']:.0f} h de {oc['capacidade']:.0f} h ({financeiro.pct(oc['percentual'])}%).",
                               "Acione a lista reserva ou adie tarefas não urgentes.", "capacidade"))
     return alertas
 
@@ -103,11 +103,11 @@ def riscos_financeiros(lancamentos, orcamento):
     for projeto, s in financeiro.situacao_orcamento(lancamentos, orcamento).items():
         if s["percentual"] > 100:
             alertas.append(Alerta("alta", f"Orçamento estourado: {projeto}",
-                                  f"Gasto {financeiro.brl(s['gasto'])} de {financeiro.brl(s['orcado'])} ({s['percentual']}%).",
+                                  f"Gasto {financeiro.brl(s['gasto'])} de {financeiro.brl(s['orcado'])} ({financeiro.pct(s['percentual'])}%).",
                                   "Avise as apoiadoras e revise os próximos gastos do projeto.", "financeiro"))
         elif s["percentual"] >= 90:
             alertas.append(Alerta("media", f"Orçamento quase no fim: {projeto}",
-                                  f"Gasto {financeiro.brl(s['gasto'])} de {financeiro.brl(s['orcado'])} ({s['percentual']}%).",
+                                  f"Gasto {financeiro.brl(s['gasto'])} de {financeiro.brl(s['orcado'])} ({financeiro.pct(s['percentual'])}%).",
                                   "Segure gastos não essenciais deste projeto.", "financeiro"))
     return alertas
 

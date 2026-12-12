@@ -33,9 +33,9 @@ Um sistema de gestão **simples**, em que o **WhatsApp é a interface**. A vers�
 E um **site** para quem prefere ver tudo de uma vez:
 - **Início**, com o botão do WhatsApp em destaque (canal principal).
 - **Transparência**, com painéis públicos sem login, simples e autoexplicativos: entradas, saídas, cada R$ 100, custo por pessoa, orçamento por projeto, metas e atendimentos.
-- **Quero ajudar**, com o cadastro de voluntária ou doador. A coordenadora recebe um alerta no WhatsApp na hora.
+- **Quero ajudar**, com um formulário curto e, ao lado, as **7 formas de ajudar que vão além do dinheiro** (oficinas, palestras, divulgação, materiais, espaço ou transporte, trabalho profissional e doação). A coordenadora recebe um alerta no WhatsApp na hora, com a forma de ajuda e o tempo disponível.
 - **Acessibilidade e inclusão**, aberta a qualquer pessoa e sem pedir laudo ou dado: como acolher, como apoiar as mães e a agenda das palestras. Ver [`docs/acessibilidade-maes-neurodivergentes.md`](docs/acessibilidade-maes-neurodivergentes.md).
-- **Administração**, o painel da coordenadora, separado em abas com um assunto cada: **Hoje** (4 números e só os 3 alertas mais urgentes) · Alertas (agrupados por gravidade) · Equipe · Dinheiro · Metas · Reuniões (pauta, atas por áudio, histórico).
+- **Administração**, o painel da coordenadora, separado em abas com um assunto cada: **Hoje** (4 números e só os 3 alertas mais urgentes) · Planejamento (missão, visão, objetivos, metas, 5W2H e tarefas) · Alertas (agrupados por gravidade) · Equipe · Dinheiro · Atendimentos · Metas · Reuniões (pauta, atas por áudio, histórico).
 - A **Transparência** também é separada em abas: Resumo · Projetos · Metas 2027 · Atendimentos.
 
 ## 3. Como rodar (sem instalar nada além do Python)
@@ -162,7 +162,8 @@ A lógica testada do protótipo (`app/nucleo/`) é a **especificação executáv
 ## 8. Estrutura do repositório
 ```
 app/
-  nucleo/        regras testáveis: dados, indicadores, financeiro, riscos, atas, whatsapp
+  nucleo/        regras testáveis: dados, indicadores, financeiro, riscos, atas, planejamento, whatsapp
+  static/        logo da ONG
   web.py         site + WhatsApp simulado (servidor da biblioteca padrão)
 dados/           CSVs sintéticos do desafio + sintéticos complementares (ver dados/LEIAME.md)
 docs/            spec.md · prompts.md · charter.md · conformidade.md · custos-e-sustentabilidade.md
