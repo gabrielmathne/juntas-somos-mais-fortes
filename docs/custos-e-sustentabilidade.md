@@ -24,7 +24,7 @@
 | WhatsApp | WhatsApp Business Platform (Cloud API) | **R$ 30 a R$ 120** | Respostas a quem escreve, na janela de 24 h, custam menos. Alertas e relatórios usam modelos aprovados, cobrados por conversa |
 | IA | API do Claude (interpretação e redação) + transcrição de áudio | **R$ 20 a R$ 60** | Prompts curtos, poucas chamadas |
 | Domínio | Registro .org.br | **~R$ 4** | ~R$ 40 por ano |
-| **Total** | | **≈ R$ 55 a R$ 225/mês** | Menos que um lanche de oficina por semana |
+| **Total** | | **≈ R$ 55 a R$ 225/mês** | Cabe na linha "Administrativo" do orçamento (R$ 400/mês) |
 
 **Custo do protótipo atual:** R$ 0. Roda em qualquer computador com Python.
 
