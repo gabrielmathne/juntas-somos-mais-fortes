@@ -34,6 +34,7 @@ A ONG *Juntas Somos Mais Fortes* (perfil sintético, Recife/PE) apoia mulheres e
 - **RF-09** Exibir uma **página de acessibilidade e inclusão** sem pedir laudo ou dado pessoal.
 - **RF-10** Exibir **metas SMART** (rascunho para aprovação), derivadas das metas da equipe.
 - **RF-13** **Planejamento guiado:** 5 perguntas simples no WhatsApp geram a **matriz de planejamento estratégico** (missão, visão, objetivos e metas), desdobrada em metas SMART, planos de ação **5W2H a partir de template** e tarefas semanais. A coordenadora aprova.
+- **RF-14** Publicar uma **versão online** (GitHub Pages) gerada do próprio código, para a banca avaliar sem instalar nada, com o WhatsApp como demonstração guiada.
 - **RF-12** Separar o painel da gestora e a transparência em **abas por assunto**, com uma visão inicial "Hoje" que mostra só o essencial.
 - **RF-11** Oferecer acesso administrativo **de demonstração** (um clique) e documentar a recuperação real em duas etapas pelo telefone.
 
@@ -112,6 +113,7 @@ Cada critério tem um teste com o mesmo número em `tests/test_sistema.py`.
 | 32 | Objetivo "oficinas" | desdobro | ≥ 1 ação 5W2H (com quem e quando) e ≥ 1 tarefa da semana | RF-13 |
 | 33 | Coordenadora escreve "planejar" | responde 5 perguntas (estima 30 h) | recebe a matriz e o aviso de que o cadastro mostra 56 h | RF-13, RN-01 |
 | 34 | Matriz em rascunho | coordenadora responde "aprovar" | status = aprovado | RF-13 |
+| 35 | Gerador da versão online | gero o site estático | todas as páginas existem e nenhum link aponta para o servidor | RF-14 |
 
 ## 8. Decisões da equipe (stakeholder)
 1. O WhatsApp é o coração: sem app e sem login para mães e voluntárias.

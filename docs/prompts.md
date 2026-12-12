@@ -19,7 +19,8 @@
 | 11 | "As informações estão muito carregadas; precisamos de dados mais segregados e visão mais limpa, ainda mais para a gestora." | Separou o painel da gestora em abas (Hoje, Alertas, Equipe, Dinheiro, Metas, Reuniões) e a transparência em abas (Resumo, Projetos, Metas, Atendimentos). A aba "Hoje" mostra 4 números e só 3 alertas. Os alertas foram agrupados por gravidade e o histórico ficou recolhido. Acrescentou os testes CA-29 e CA-30. | 30 testes OK; telas conferidas no navegador |
 | 12 | "Onde está a simulação do WhatsApp?" | Mostrou a tela `/whatsapp` no navegador e explicou os perfis, os atalhos e o roteiro do pitch. | Conversa |
 | 13 | Usar o **Firebase** na versão real, pelo baixo custo, pelas integrações diretas do Google e pela escalabilidade. | Reescreveu a seção "Aplicação real" do README: mapa protótipo → Firebase, WhatsApp por webhook em Cloud Functions, Claude via Functions com Secret Manager, login por telefone no Firebase Auth, Security Rules e App Check, custos do plano Blaze e roteiro de implantação. Ajustou spec e charter. | README, seção 7 |
-| 14 | Melhorar o visual ("feio e difícil de entender") e verificar a conformidade com o edital (regras, critérios, requisitos do Desafio 01). | A verificação mostrou que faltava o item 1 do desafio. O agente implementou o **planejamento guiado** (5 perguntas → matriz missão, visão, objetivos e metas → 5W2H → tarefas), as abas Planejamento e Atendimentos, e redesenhou o cabeçalho, a página inicial e o WhatsApp no formato de app. Escreveu `conformidade.md`, `custos-e-sustentabilidade.md` e `gestao-de-mudancas.md`. | 34 testes OK; telas conferidas no navegador |
+| 14 | Melhorar o visual ("feio e difícil de entender") e verificar a conformidade com o edital (regras, critérios, requisitos do Desafio 01). | A verificação mostrou que faltava o item 1 do desafio. O agente implementou o **planejamento guiado** (5 perguntas → matriz missão, visão, objetivos e metas → 5W2H → tarefas), as abas Planejamento e Atendimentos, e redesenhou o cabeçalho, a página inicial e o WhatsApp no formato de app. Escreveu `conformidade.md`, `custos-e-sustentabilidade.md` e `gestao-de-mudancas.md`. | 35 testes OK; telas conferidas no navegador |
+| 15 | "Como vou apresentar? O ideal seria a aplicação abrir pelo Git, sem trabalho para os avaliadores." | Criou o gerador da versão online estática (`scripts/gerar_site_estatico.py`): 20 páginas renderizadas pelo próprio código e WhatsApp como demonstração guiada, com respostas gravadas do bot real. Criou o workflow do GitHub Pages (testes + publicação) e o teste CA-35. | 35 testes OK; demonstração guiada testada no navegador |
 
 ## Decisões que o agente **não** tomou sozinho
 - Uso de dados financeiros sintéticos criados pela equipe: autorizado no pedido 8.
@@ -29,5 +30,5 @@
 - As metas SMART são **rascunho para aprovação da ONG**. A IA sugere e a ONG decide.
 
 ## Verificação
-- `python -m unittest -v` → **34 testes, OK**. A saída completa está em `docs/evidencias/testes_unittest.txt`.
+- `python -m unittest -v` → **35 testes, OK**. A saída completa está em `docs/evidencias/testes_unittest.txt`.
 - O site foi aberto no navegador e as 3 cenas da demo foram executadas (ver README, seção 4).

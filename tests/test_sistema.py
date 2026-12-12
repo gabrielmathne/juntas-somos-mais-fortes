@@ -238,5 +238,23 @@ class TestPlanejamentoGuiado(unittest.TestCase):
         self.assertEqual(self.e.planejamento["status"], "aprovado")
 
 
+class TestVersaoOnline(unittest.TestCase):
+    def test_ca35_site_estatico_sem_links_de_servidor(self):
+        # Dado o gerador da versão online Quando gero o site Então todas as páginas existem e nenhum link aponta para o servidor
+        import re
+        import sys
+        import tempfile
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import gerar_site_estatico
+        with tempfile.TemporaryDirectory() as pasta:
+            nomes = gerar_site_estatico.gerar(pasta)
+            self.assertIn("index.html", nomes)
+            self.assertIn("whatsapp-coordenadora.html", nomes)
+            for nome in nomes:
+                conteudo = (Path(pasta) / nome).read_text(encoding="utf-8")
+                self.assertIsNone(re.search(r'(href|action)="/', conteudo), nome)
+
+
 if __name__ == "__main__":
     unittest.main()

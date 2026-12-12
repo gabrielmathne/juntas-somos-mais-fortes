@@ -6,6 +6,13 @@
 >
 > 🤖 **Projeto construído com programação orientada a IA.** Todo o código, os dados sintéticos complementares, os testes e a documentação foram gerados pelo **Claude Code** (Anthropic), conduzido pela equipe com o método **SDD (desenvolvimento orientado por especificação)**. O histórico real está em [`docs/prompts.md`](docs/prompts.md).
 
+## ▶ Ver o protótipo agora (sem instalar nada)
+- **Online:** **https://SEU-USUARIO.github.io/juntas-somos-mais-fortes/** (troque `SEU-USUARIO` pelo usuário ou organização do GitHub). O site é publicado automaticamente pelo GitHub Pages a cada push, depois que os **35 testes de aceite** passam ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
+- **Sem internet:** baixe o repositório e abra [`site/index.html`](site/index.html) no navegador.
+- **Por onde começar:** [WhatsApp da coordenadora](site/whatsapp-coordenadora.html) → toque no botão verde ▶ para seguir a demonstração guiada. Depois veja o [painel da gestora](site/gestao-hoje.html) e a [transparência](site/transparencia.html).
+
+> Na versão online, o WhatsApp é uma **demonstração guiada**: as respostas foram geradas pelo bot real do sistema e são reproduzidas passo a passo. Para conversar livremente, rode a versão completa (seção 3).
+
 ---
 
 ## 1. O problema em uma frase
@@ -42,12 +49,17 @@ Abra **http://localhost:8000**.
 ```powershell
 python -m unittest -v
 ```
-Roda os **34 testes de aceite** da spec. A saída registrada está em [`docs/evidencias/testes_unittest.txt`](docs/evidencias/testes_unittest.txt).
+Roda os **35 testes de aceite** da spec. A saída registrada está em [`docs/evidencias/testes_unittest.txt`](docs/evidencias/testes_unittest.txt).
 
 ```powershell
 python scripts/gerar_dados_sinteticos.py
 ```
 Regera os dados sintéticos complementares. A geração é determinística.
+
+```powershell
+python scripts/gerar_site_estatico.py
+```
+Gera a versão online estática em `site/`.
 
 ## 4. Roteiro da demo
 0. **Planejar conversando.** Vá em *WhatsApp → Coordenadora*, toque em `planejar` e responda às 5 perguntas usando o botão 💡 *Responder*, que traz as respostas da entrevista sintética. Sai a **matriz: missão, visão, objetivos e metas**, com o aviso de que as horas estimadas não batem com o cadastro. Responda `aprovar` e veja tudo em *Gestão → Planejamento*: objetivo → meta SMART → plano 5W2H → tarefas da semana.
@@ -77,7 +89,7 @@ A divisão foi definida no início e registrada nos briefings de cada frente. A 
   2. **Propose:** a equipe tomou as decisões em conversa com o agente, como stakeholder.
   3. **Review:** as regras foram registradas em [`docs/spec.md`](docs/spec.md).
   4. **Apply:** o agente implementou o código seguindo a spec.
-  5. **Evidência:** 34 testes Dado/Quando/Então, executados de verdade.
+  5. **Evidência:** 35 testes Dado/Quando/Então, executados de verdade.
 - **Princípio de projeto:** **números nunca vêm da IA.** Capacidade, custo por pessoa, orçamento e alertas são calculados por regras testadas. A IA, na versão real, só transcreve, interpreta e redige, e a ONG decide.
 - **Rastreabilidade:** cada critério da spec (`CA-xx`) tem um teste com o mesmo número em `tests/test_sistema.py`.
 
@@ -143,7 +155,7 @@ A lógica testada do protótipo (`app/nucleo/`) é a **especificação executáv
 ### 7.7 Roteiro de implantação
 1. Criar o projeto Firebase da ONG (região São Paulo), Firestore, Hosting e Authentication por telefone.
 2. Migrar os dados para o Firestore. O formato dos CSVs já serve de modelo para as coleções.
-3. Portar `app/nucleo/` para Cloud Functions, rodando os mesmos 34 critérios de aceite.
+3. Portar `app/nucleo/` para Cloud Functions, rodando os mesmos 35 critérios de aceite.
 4. Ligar o número do WhatsApp Business ao webhook e aprovar os modelos de mensagem.
 5. Publicar o site no Hosting e fazer o piloto com a coordenação por 4 semanas.
 
@@ -155,8 +167,9 @@ app/
 dados/           CSVs sintéticos do desafio + sintéticos complementares (ver dados/LEIAME.md)
 docs/            spec.md · prompts.md · charter.md · conformidade.md · custos-e-sustentabilidade.md
                  gestao-de-mudancas.md · acessibilidade-maes-neurodivergentes.md · evidencias/
-scripts/         gerador determinístico dos dados sintéticos complementares
-tests/           34 critérios de aceite (unittest)
+scripts/         gerador dos dados sintéticos complementares e da versão online (site/)
+site/            versão online estática (GitHub Pages), gerada a partir do código
+tests/           35 critérios de aceite (unittest)
 ```
 
 ## 9. Conformidade com o edital

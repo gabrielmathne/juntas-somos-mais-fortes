@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp · Juntas Somos Mais Fortes</title>
+<style>
+:root{--roxo:#5b2a91;--roxo2:#7c4dbb;--lilas:#f1eaf8;--lilas2:#e4d6f2;--texto:#231b2e;--suave:#6b6276;--fundo:#f7f5fa;
+--verde:#14804a;--laranja:#c96d12;--vermelho:#c0303f;--azul:#2f6fca;--raio:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;font-size:16px}
+a{color:var(--roxo)}
+.topo{background:#fff;border-bottom:1px solid #ece6f3;position:sticky;top:0;z-index:5}
+.topo .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texto);margin-right:auto}
+.marca .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7c4dbb,#5b2a91);display:grid;place-items:center;color:#fff;font-size:20px}
+.marca b{font-size:1.05rem;line-height:1.1}.marca small{display:block;color:var(--suave);font-weight:400;font-size:.78rem}
+.topo nav{display:flex;flex-wrap:wrap;gap:4px}
+.topo nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--suave);font-weight:600;font-size:.93rem}
+.topo nav a:hover{background:var(--lilas);color:var(--roxo)}.topo nav a.on{background:var(--lilas);color:var(--roxo)}
+.topo nav a.zapnav{background:#e7f6ec;color:var(--verde)}
+.faixa{background:#fff8e1;color:#6a5100;text-align:center;font-size:.8rem;padding:5px 10px;border-bottom:1px solid #f3e6b5}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 70px}
+h1{font-size:2rem;line-height:1.2;margin:.1em 0 .3em;letter-spacing:-.01em}h2{font-size:1.25rem;margin:2em 0 .7em;color:#33234a}h3{margin:.2em 0 .6em;font-size:1.02rem}
+.explica{color:var(--suave);font-size:.95rem;margin-top:0}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.grade.dois{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border-radius:var(--raio);padding:18px 20px;border:1px solid #ece6f3}
+.kpi{font-size:1.75rem;font-weight:700;color:var(--roxo);line-height:1.15}
+.rotulo{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700;margin-bottom:4px}
+.card small{color:var(--suave)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--roxo);color:#fff;border:0;border-radius:999px;padding:13px 24px;font-size:1rem;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn.zap{background:#1c9d55}.btn.claro{background:#fff;color:var(--roxo);border:2px solid var(--lilas2)}
+.hero{background:linear-gradient(135deg,#5b2a91 0%,#8a55c9 100%);color:#fff;border-radius:24px;padding:42px 36px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.hero h1{color:#fff;font-size:2.3rem}.hero p{color:#efe6fa;font-size:1.08rem;max-width:560px}.hero .btn.claro{border-color:#fff}
+.hero .caixa{background:#ffffff1f;border:1px solid #ffffff38;border-radius:18px;padding:18px 20px}
+.hero .caixa div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff26}.hero .caixa div:last-child{border:0}
+.hero .caixa b{font-size:1.25rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:28px 22px}.hero h1{font-size:1.8rem}}
+.passos{counter-reset:p}.passo{display:flex;gap:14px;align-items:flex-start}
+.passo .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lilas);color:var(--roxo);font-weight:800;display:grid;place-items:center}
+.barra{margin:10px 0}.barra .rot{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;margin-bottom:3px}
+.barra .trilho{background:var(--lilas);border-radius:8px;height:12px;overflow:hidden}.barra .cheio{background:var(--roxo2);height:100%;border-radius:8px}
+.barra .cheio.alerta{background:var(--laranja)}.barra .cheio.perigo{background:var(--vermelho)}
+.alerta-item{border-left:5px solid #ccc;background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;border-top:1px solid #f0ebf5;border-right:1px solid #f0ebf5;border-bottom:1px solid #f0ebf5}
+.alerta-item.alta{border-left-color:var(--vermelho)}.alerta-item.media{border-left-color:var(--laranja)}.alerta-item.baixa{border-left-color:var(--azul)}
+.alerta-item .sug{color:var(--verde);font-weight:600;font-size:.93rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #ece6f3}
+td,th{padding:10px 12px;border-bottom:1px solid #f2edf6;text-align:left;font-size:.92rem;vertical-align:top}th{background:#faf7fd;color:var(--suave);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;background:var(--lilas);color:var(--roxo);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:600}
+.tag.verde{background:#e3f4ea;color:var(--verde)}.tag.laranja{background:#fdf0e1;color:var(--laranja)}
+form.campos label{display:block;margin:12px 0 4px;font-weight:600}
+form.campos input,form.campos select,form.campos textarea{width:100%;padding:12px;border:1px solid var(--lilas2);border-radius:12px;font-size:1rem;font-family:inherit}
+.subabas{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}
+.subabas a{padding:9px 16px;text-decoration:none;color:var(--suave);font-weight:600;border-radius:999px;background:#fff;border:1px solid #ece6f3;font-size:.93rem}
+.subabas a.on{color:#fff;background:var(--roxo);border-color:var(--roxo)}
+.cabeca{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}.cabeca h1{margin:0}
+a.card.atalho{text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}a.card.atalho:hover{transform:translateY(-2px);box-shadow:0 8px 20px #5b2a9118}
+a.card.vermelho{border-top:4px solid var(--vermelho)}a.card.vermelho .kpi{color:var(--vermelho)}
+.card.mini .kpi{font-size:1.4rem}
+details.grupo{margin:10px 0}details summary{cursor:pointer;font-weight:700;padding:8px 0;font-size:1.02rem}
+.ponto{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--roxo2)}.ponto.alerta{background:var(--laranja)}.ponto.perigo{background:var(--vermelho)}
+.vermelho-txt{color:var(--vermelho)}.verde-txt{color:var(--verde);font-weight:600}
+.matriz-topo{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.matriz-topo{grid-template-columns:1fr}}
+.matriz-topo .card{background:linear-gradient(135deg,#fff,#f6f0fc)}.matriz-topo p{font-size:1.08rem;margin:.2em 0 0}
+.objetivo{border-left:5px solid var(--roxo2)}.objetivo .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--roxo);color:#fff;font-weight:800;font-size:.9rem;margin-right:8px}
+.fluxo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}@media(max-width:900px){.fluxo{grid-template-columns:1fr}}
+.fluxo>div{background:#faf7fd;border-radius:12px;padding:12px 14px}.fluxo ul{margin:.3em 0 0;padding-left:1.1em;font-size:.9rem}
+/* WhatsApp simulado */
+.zapapp{display:grid;grid-template-columns:300px 1fr;max-width:980px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #e3dceb;box-shadow:0 10px 30px #2b1d4014;min-height:600px}
+@media(max-width:820px){.zapapp{grid-template-columns:1fr}.zaplista{display:flex;overflow-x:auto}.zaplista a{min-width:200px}}
+.zaplista{background:#fff;border-right:1px solid #eee}.zaplista .titulo{background:#075e54;color:#fff;padding:16px;font-weight:700}
+.zaplista a{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #f1f1f1;text-decoration:none;color:var(--texto)}
+.zaplista a.on{background:#f0f2f5}.zaplista .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#e9e1f3}
+.zaplista .nm{font-weight:700;font-size:.93rem}.zaplista .ult{font-size:.8rem;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.zapchat{display:flex;flex-direction:column;background:#efeae2}
+.zaptopo{background:#075e54;color:#fff;padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.zaptopo small{display:block;font-weight:400;opacity:.85;font-size:.78rem}
+.zapmsgs{padding:16px;flex:1;min-height:340px;max-height:58vh;overflow-y:auto}
+.msg{max-width:82%;padding:8px 11px;border-radius:10px;margin:6px 0;white-space:pre-wrap;font-size:.93rem;box-shadow:0 1px 1px #0000001a}
+.msg.bot{background:#fff;border-top-left-radius:2px}.msg.pessoa{background:#d9fdd3;margin-left:auto;border-top-right-radius:2px}
+.msg .h{display:block;text-align:right;font-size:.68rem;color:#8a8a8a}
+.sugestoes{padding:8px 12px;background:#f7f7f7;border-top:1px solid #e7e7e7}
+.sugestoes .rotulo{margin:0 0 6px}.sugestoes form{display:inline}
+.sugestoes button{background:#fff;border:1px solid #cfc2de;color:#3d2a52;border-radius:999px;padding:6px 12px;margin:3px 2px;cursor:pointer;font-size:.84rem;font-family:inherit}
+.sugestoes button:hover{background:var(--lilas)}.sugestoes button.audio{border-color:#9ad3b0;background:#effaf3}
+.zapform{display:flex;gap:8px;padding:10px;background:#f0f2f5}
+.zapform input{flex:1;padding:12px 16px;border-radius:999px;border:0;font-size:1rem;font-family:inherit}
+.zapform button{background:#075e54;color:#fff;border:0;border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:var(--suave);font-size:.82rem;padding:24px}
+</style></head><body>
+<div class="topo"><div class="in"><a class="marca" href="index.html"><span class="logo">💜</span><b>Juntas Somos Mais Fortes<small>Recife · PE</small></b></a>
+<nav><a class="" href="index.html">Início</a><a class="" href="transparencia.html">Transparência</a><a class="" href="quero-ajudar.html">Quero ajudar</a><a class="" href="inclusao.html">Inclusão</a><a class="" href="gestao.html">Gestão</a><a class="on zapnav" href="whatsapp-coordenadora.html">💬 WhatsApp</a></nav></div></div>
+<div class="faixa">Protótipo de hackathon · <b>todos os dados são sintéticos (fictícios)</b> · código gerado com IA (Claude Code)</div>
+<div class="faixa" style="background:#e9f7ef;color:#14532d;border-color:#bfe5cd">🌐 Versão online para avaliação · gerada automaticamente do código · o WhatsApp funciona como demonstração guiada</div><main>
+<div style="text-align:center;margin-bottom:18px"><h1>WhatsApp da Juntas</h1>
+<p class="explica">Demonstração guiada: toque no botão verde para enviar a próxima mensagem. As respostas foram geradas pelo bot real
+do sistema. Troque de pessoa na lista à esquerda.</p></div>
+<div class="zapapp">
+ <div class="zaplista"><div class="titulo">Conversas</div><a class="on" href="whatsapp-coordenadora.html"><span class="av">👩🏽‍💼</span><span><span class="nm">Coordenadora (Célia)</span><br><span class="ult">12 passos de demonstração</span></span></a><a class="" href="whatsapp-voluntaria.html"><span class="av">🙋🏾‍♀️</span><span><span class="nm">Voluntária (Bianca Lima)</span><br><span class="ult">2 passos de demonstração</span></span></a><a class="" href="whatsapp-mae.html"><span class="av">🤱🏽</span><span><span class="nm">Mãe atendida (contato sintético)</span><br><span class="ult">1 passo de demonstração</span></span></a><a class="" href="whatsapp-doador.html"><span class="av">💚</span><span><span class="nm">Doador(a) (contato sintético)</span><br><span class="ult">1 passo de demonstração</span></span></a></div>
+ <div class="zapchat">
+  <div class="zaptopo"><span class="av" style="font-size:22px">💜</span><div>Juntas Somos Mais Fortes<small>conversando com Coordenadora (Célia)</small></div></div>
+  <div class="zapmsgs" id="msgs"><div class="msg bot">Oi, Célia! 💜 Sou o assistente da Juntas. Escreva <b>planejar</b> para montarmos juntas o plano de 2027 com 5 perguntas simples. Também posso receber o áudio da reunião, registrar gastos (ex.: &#x27;gastei 120 em lanche da roda&#x27;) ou mandar &#x27;alertas&#x27;, &#x27;resumo&#x27; e &#x27;pauta&#x27;.<span class="h">13:48 ✓✓</span></div></div>
+  <div class="sugestoes"><span class="rotulo" id="contador">Demonstração</span><span id="botoes"></span></div>
+  <form class="zapform" id="form"><input id="campo" placeholder="Toque na sugestão acima para continuar a demonstração" autocomplete="off">
+  <button>Enviar</button></form>
+ </div>
+</div>
+<script>
+const passos=[{"rotulo": "planejar", "html": "<div class=\"msg pessoa\">planejar<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">Vamos montar o plano de 2027 juntas! São 5 perguntas rápidas. Pode responder por escrito ou por áudio, do seu jeito. 💜<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">1 de 5 · Por que a Juntas existe? Conte do seu jeito, pode ser bem simples.<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "A gente existe pra que nenhuma mulher daqui precise depender de nin…", "html": "<div class=\"msg pessoa\">A gente existe pra que nenhuma mulher daqui precise depender de ninguém pra colocar comida em casa.<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">2 de 5 · Onde vocês querem estar daqui a 3 anos?<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "Queria ter um espaço nosso, sabe? E atender o dobro de mulheres. Ah…", "html": "<div class=\"msg pessoa\">Queria ter um espaço nosso, sabe? E atender o dobro de mulheres. Ah, e ter a feira todo mês, não só no Natal.<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">3 de 5 · O que é mais importante fazer em 2027? Pode citar várias coisas.<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "Tudo é prioridade, né… as oficinas, a feira, arrumar dinheiro, orga…", "html": "<div class=\"msg pessoa\">Tudo é prioridade, né… as oficinas, a feira, arrumar dinheiro, organizar as voluntárias. Talvez as oficinas primeiro.<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">4 de 5 · Como vocês vão saber que deu certo?<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "Pela história das mulheres. A Rosa abriu o próprio salão! Mas númer…", "html": "<div class=\"msg pessoa\">Pela história das mulheres. A Rosa abriu o próprio salão! Mas número mesmo a gente não tem direito.<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">5 de 5 · Quantas horas por semana a equipe toda consegue dedicar, mais ou menos?<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "Acho que umas 30 horas por semana", "html": "<div class=\"msg pessoa\">Acho que umas 30 horas por semana<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">🗺️ <b>Seu plano de 2027 (rascunho)<\/b>\n\n<b>Missão:<\/b> Existimos para que nenhuma mulher da nossa comunidade precise depender de ninguém para colocar comida em casa.\n<b>Visão:<\/b> Até 2029: ter um espaço nosso, atender o dobro de mulheres e ter a feira todo mês, não só no Natal.\n\n<b>Objetivos e metas:<\/b>\n1. Fortalecer as oficinas de geração de renda\n   🎯 Realizar 100% das oficinas de costura previstas em 2027 (nenhuma cancelada por falta de voluntária)\n2. Fazer a feira crescer como fonte de renda\n   🎯 Realizar 4 feiras em 2027 (trimestrais) antes de tentar feira mensal\n3. Garantir recursos e transparência para quem doa\n   🎯 Enviar relatório mensal de transparência a 100% dos apoiadores a partir de jan/2027\n4. Organizar e ampliar a equipe de voluntárias\n   🎯 Ter lista reserva com pelo menos 5 voluntárias ativas por habilidade crítica até mar/2027<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">⚠️ Você estimou 30 h/semana, mas o cadastro mostra 56 h. Vamos planejar com o número do cadastro e revisar as horas de cada voluntária.<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">Está bom assim? Responda <b>aprovar<\/b> ou me diga o que mudar. O plano completo, com ações e tarefas, está no painel (aba Planejamento).<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "aprovar", "html": "<div class=\"msg pessoa\">aprovar<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">✅ Plano aprovado! Ele já está no painel, aba <b>Planejamento<\/b>. Toda segunda eu mando as tarefas da semana para cada voluntária.<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "🎙️ Áudio da reunião de 09/12 (sintético)", "html": "<div class=\"msg pessoa\">🎙️ [áudio]<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">📝 <b>Transcrevi o áudio (1min42).<\/b> Entendi 5 decisões:\n• Relatório para os apoiadores: Elaine até 20/12\n• Divulgação da palestra de janeiro: Natália até 18/12\n• Cartaz da feira: Bianca até 25/11\n• Lista de voluntárias reserva: Carla até 30/12\n• Barracas da feira: ❓ <b>ninguém<\/b><span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">⚠️ <b>Encontrei pontos que não batem:<\/b>\n\n🔴 <b>Prazo já vencido: Cartaz da feira<\/b>\nO prazo citado (25/11) passou há 17 dias.\n👉 Confirme com a responsável uma nova data realista.\n\n🔴 <b>Voluntária inativa: Carla Ferreira<\/b>\nCarla Ferreira está como inativa (0 h/semana) e recebeu: Lista de voluntárias reserva.\n👉 Passe a tarefa para alguém ativo com a mesma habilidade.\n\n🔴 <b>Sem responsável: Barracas da feira<\/b>\nFoi decidido na reunião, mas ninguém ficou de fazer.\n👉 Responda com o nome de quem assume. Ex.: &#x27;barracas: Gabriela&#x27;.\n\n🔵 <b>Gasto previsto: R$ 400<\/b>\nCitado na reunião: &quot;Ah, e a gente vai precisar gastar uns 400 reais em tecido pra oficina.&quot;\n👉 Registre o gasto quando ele acontecer para atualizar a transparência.<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">Quem assume? Responda assim: <b>barracas: Nome<\/b><span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "barracas: Gabriela", "html": "<div class=\"msg pessoa\">barracas: Gabriela<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">✅ Barracas da feira agora é com Gabriela Melo. Vou mandar o lembrete para ela.<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "gastei 350 em barraca pra feira", "html": "<div class=\"msg pessoa\">gastei 350 em barraca pra feira<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">🧾 Gasto de R$ 350,00 registrado em <b>Feira solidária<\/b> (estrutura).\nO projeto já usou 101.7% do orçamento do ano (R$ 6.100,00 de R$ 6.000,00).<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">🔴 <b>Orçamento estourado: Feira solidária<\/b>\nGasto R$ 6.100,00 de R$ 6.000,00 (101.7%).\n👉 Avise as apoiadoras e revise os próximos gastos do projeto.<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "alertas", "html": "<div class=\"msg pessoa\">alertas<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">Hoje há 18 alertas, 6 urgentes. Os mais importantes:\n\n🔴 <b>Pendência externa: Feira solidária de dezembro<\/b>\nAutorização da prefeitura pendente.\n👉 Ligue hoje para o órgão responsável e registre o retorno.\n\n🔴 <b>Parada: Lista de voluntárias reserva<\/b>\nIniciativa parada e sem responsável.\n👉 Defina uma responsável e um primeiro passo para esta semana.\n\n🔴 <b>Atrasada: Cartaz da feira<\/b>\nPrazo era 25/11/2026 (17 dias de atraso). Responsável: Bianca.\n👉 Combine nova data ou redistribua para quem tem horas livres.\n\n🔴 <b>Sobrecarga: Natália Santana<\/b>\n8 h de tarefas na semana para 6 h disponíveis.\n👉 Passe uma tarefa para outra voluntária com a mesma habilidade.\n\n🔴 <b>Tarefa sem responsável: Recolher barracas e materiais<\/b>\nPrevista para 14/12.\n👉 Escolha alguém com horas livres na semana.<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}, {"rotulo": "resumo", "html": "<div class=\"msg pessoa\">resumo<span class=\"h\">13:48 ✓✓<\/span><\/div><div class=\"msg bot\">📊 <b>Resumo da semana<\/b>\n• 9 tarefas, 28 h de 56 h da equipe (50.0%)\n• Saldo do ano: R$ 6.880,00\n• 6 alertas urgentes · 4 dúvidas das mães na pauta\n• Próxima reunião: 16/12<span class=\"h\">13:48 ✓✓<\/span><\/div>", "avisos": []}];let i=0;const msgs=document.getElementById('msgs'),botoes=document.getElementById('botoes'),contador=document.getElementById('contador');
+function hora(){return new Date().toTimeString().slice(0,5)}
+function rolar(){msgs.scrollTop=msgs.scrollHeight}
+function desenhar(){
+  if(i>=passos.length){contador.textContent='Fim da demonstração desta conversa';
+    botoes.innerHTML='<button onclick="location.reload()">↺ Recomeçar</button> <a href="gestao-hoje.html"><button>Ver o painel da gestora →</button></a>';return}
+  contador.textContent='Passo '+(i+1)+' de '+passos.length;
+  botoes.innerHTML='';const b=document.createElement('button');b.className='audio';b.textContent='▶ '+passos[i].rotulo;b.onclick=avancar;botoes.appendChild(b);
+}
+function avancar(){
+  const p=passos[i];const div=document.createElement('div');div.innerHTML=p.html;const filhos=[...div.children];
+  if(filhos.length){msgs.appendChild(filhos.shift());rolar()}
+  let atraso=700;filhos.forEach(f=>{setTimeout(()=>{msgs.appendChild(f);rolar()},atraso);atraso+=700});
+  p.avisos.forEach(a=>setTimeout(()=>{const n=document.createElement('div');n.className='msg bot';n.style.background='#fff7d6';
+    n.textContent='📲 Aviso enviado para a coordenadora: '+a.replace(/\*/g,'');msgs.appendChild(n);rolar()},atraso));
+  i++;setTimeout(desenhar,atraso);botoes.innerHTML='';
+}
+document.getElementById('form').onsubmit=e=>{e.preventDefault();if(i<passos.length)avancar();document.getElementById('campo').value=''};
+desenhar();rolar();
+</script></main>
+<footer>Código MIT · Documentação CC BY 4.0 · Hackathon Impacto Social, IA &amp; Gestão de Projetos 2026</footer>
+</body></html>

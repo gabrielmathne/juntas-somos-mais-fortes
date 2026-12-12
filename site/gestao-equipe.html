@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Administração · Juntas Somos Mais Fortes</title>
+<style>
+:root{--roxo:#5b2a91;--roxo2:#7c4dbb;--lilas:#f1eaf8;--lilas2:#e4d6f2;--texto:#231b2e;--suave:#6b6276;--fundo:#f7f5fa;
+--verde:#14804a;--laranja:#c96d12;--vermelho:#c0303f;--azul:#2f6fca;--raio:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;font-size:16px}
+a{color:var(--roxo)}
+.topo{background:#fff;border-bottom:1px solid #ece6f3;position:sticky;top:0;z-index:5}
+.topo .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texto);margin-right:auto}
+.marca .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7c4dbb,#5b2a91);display:grid;place-items:center;color:#fff;font-size:20px}
+.marca b{font-size:1.05rem;line-height:1.1}.marca small{display:block;color:var(--suave);font-weight:400;font-size:.78rem}
+.topo nav{display:flex;flex-wrap:wrap;gap:4px}
+.topo nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--suave);font-weight:600;font-size:.93rem}
+.topo nav a:hover{background:var(--lilas);color:var(--roxo)}.topo nav a.on{background:var(--lilas);color:var(--roxo)}
+.topo nav a.zapnav{background:#e7f6ec;color:var(--verde)}
+.faixa{background:#fff8e1;color:#6a5100;text-align:center;font-size:.8rem;padding:5px 10px;border-bottom:1px solid #f3e6b5}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 70px}
+h1{font-size:2rem;line-height:1.2;margin:.1em 0 .3em;letter-spacing:-.01em}h2{font-size:1.25rem;margin:2em 0 .7em;color:#33234a}h3{margin:.2em 0 .6em;font-size:1.02rem}
+.explica{color:var(--suave);font-size:.95rem;margin-top:0}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.grade.dois{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border-radius:var(--raio);padding:18px 20px;border:1px solid #ece6f3}
+.kpi{font-size:1.75rem;font-weight:700;color:var(--roxo);line-height:1.15}
+.rotulo{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700;margin-bottom:4px}
+.card small{color:var(--suave)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--roxo);color:#fff;border:0;border-radius:999px;padding:13px 24px;font-size:1rem;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn.zap{background:#1c9d55}.btn.claro{background:#fff;color:var(--roxo);border:2px solid var(--lilas2)}
+.hero{background:linear-gradient(135deg,#5b2a91 0%,#8a55c9 100%);color:#fff;border-radius:24px;padding:42px 36px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.hero h1{color:#fff;font-size:2.3rem}.hero p{color:#efe6fa;font-size:1.08rem;max-width:560px}.hero .btn.claro{border-color:#fff}
+.hero .caixa{background:#ffffff1f;border:1px solid #ffffff38;border-radius:18px;padding:18px 20px}
+.hero .caixa div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff26}.hero .caixa div:last-child{border:0}
+.hero .caixa b{font-size:1.25rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:28px 22px}.hero h1{font-size:1.8rem}}
+.passos{counter-reset:p}.passo{display:flex;gap:14px;align-items:flex-start}
+.passo .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lilas);color:var(--roxo);font-weight:800;display:grid;place-items:center}
+.barra{margin:10px 0}.barra .rot{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;margin-bottom:3px}
+.barra .trilho{background:var(--lilas);border-radius:8px;height:12px;overflow:hidden}.barra .cheio{background:var(--roxo2);height:100%;border-radius:8px}
+.barra .cheio.alerta{background:var(--laranja)}.barra .cheio.perigo{background:var(--vermelho)}
+.alerta-item{border-left:5px solid #ccc;background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;border-top:1px solid #f0ebf5;border-right:1px solid #f0ebf5;border-bottom:1px solid #f0ebf5}
+.alerta-item.alta{border-left-color:var(--vermelho)}.alerta-item.media{border-left-color:var(--laranja)}.alerta-item.baixa{border-left-color:var(--azul)}
+.alerta-item .sug{color:var(--verde);font-weight:600;font-size:.93rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #ece6f3}
+td,th{padding:10px 12px;border-bottom:1px solid #f2edf6;text-align:left;font-size:.92rem;vertical-align:top}th{background:#faf7fd;color:var(--suave);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;background:var(--lilas);color:var(--roxo);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:600}
+.tag.verde{background:#e3f4ea;color:var(--verde)}.tag.laranja{background:#fdf0e1;color:var(--laranja)}
+form.campos label{display:block;margin:12px 0 4px;font-weight:600}
+form.campos input,form.campos select,form.campos textarea{width:100%;padding:12px;border:1px solid var(--lilas2);border-radius:12px;font-size:1rem;font-family:inherit}
+.subabas{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}
+.subabas a{padding:9px 16px;text-decoration:none;color:var(--suave);font-weight:600;border-radius:999px;background:#fff;border:1px solid #ece6f3;font-size:.93rem}
+.subabas a.on{color:#fff;background:var(--roxo);border-color:var(--roxo)}
+.cabeca{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}.cabeca h1{margin:0}
+a.card.atalho{text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}a.card.atalho:hover{transform:translateY(-2px);box-shadow:0 8px 20px #5b2a9118}
+a.card.vermelho{border-top:4px solid var(--vermelho)}a.card.vermelho .kpi{color:var(--vermelho)}
+.card.mini .kpi{font-size:1.4rem}
+details.grupo{margin:10px 0}details summary{cursor:pointer;font-weight:700;padding:8px 0;font-size:1.02rem}
+.ponto{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--roxo2)}.ponto.alerta{background:var(--laranja)}.ponto.perigo{background:var(--vermelho)}
+.vermelho-txt{color:var(--vermelho)}.verde-txt{color:var(--verde);font-weight:600}
+.matriz-topo{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.matriz-topo{grid-template-columns:1fr}}
+.matriz-topo .card{background:linear-gradient(135deg,#fff,#f6f0fc)}.matriz-topo p{font-size:1.08rem;margin:.2em 0 0}
+.objetivo{border-left:5px solid var(--roxo2)}.objetivo .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--roxo);color:#fff;font-weight:800;font-size:.9rem;margin-right:8px}
+.fluxo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}@media(max-width:900px){.fluxo{grid-template-columns:1fr}}
+.fluxo>div{background:#faf7fd;border-radius:12px;padding:12px 14px}.fluxo ul{margin:.3em 0 0;padding-left:1.1em;font-size:.9rem}
+/* WhatsApp simulado */
+.zapapp{display:grid;grid-template-columns:300px 1fr;max-width:980px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #e3dceb;box-shadow:0 10px 30px #2b1d4014;min-height:600px}
+@media(max-width:820px){.zapapp{grid-template-columns:1fr}.zaplista{display:flex;overflow-x:auto}.zaplista a{min-width:200px}}
+.zaplista{background:#fff;border-right:1px solid #eee}.zaplista .titulo{background:#075e54;color:#fff;padding:16px;font-weight:700}
+.zaplista a{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #f1f1f1;text-decoration:none;color:var(--texto)}
+.zaplista a.on{background:#f0f2f5}.zaplista .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#e9e1f3}
+.zaplista .nm{font-weight:700;font-size:.93rem}.zaplista .ult{font-size:.8rem;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.zapchat{display:flex;flex-direction:column;background:#efeae2}
+.zaptopo{background:#075e54;color:#fff;padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.zaptopo small{display:block;font-weight:400;opacity:.85;font-size:.78rem}
+.zapmsgs{padding:16px;flex:1;min-height:340px;max-height:58vh;overflow-y:auto}
+.msg{max-width:82%;padding:8px 11px;border-radius:10px;margin:6px 0;white-space:pre-wrap;font-size:.93rem;box-shadow:0 1px 1px #0000001a}
+.msg.bot{background:#fff;border-top-left-radius:2px}.msg.pessoa{background:#d9fdd3;margin-left:auto;border-top-right-radius:2px}
+.msg .h{display:block;text-align:right;font-size:.68rem;color:#8a8a8a}
+.sugestoes{padding:8px 12px;background:#f7f7f7;border-top:1px solid #e7e7e7}
+.sugestoes .rotulo{margin:0 0 6px}.sugestoes form{display:inline}
+.sugestoes button{background:#fff;border:1px solid #cfc2de;color:#3d2a52;border-radius:999px;padding:6px 12px;margin:3px 2px;cursor:pointer;font-size:.84rem;font-family:inherit}
+.sugestoes button:hover{background:var(--lilas)}.sugestoes button.audio{border-color:#9ad3b0;background:#effaf3}
+.zapform{display:flex;gap:8px;padding:10px;background:#f0f2f5}
+.zapform input{flex:1;padding:12px 16px;border-radius:999px;border:0;font-size:1rem;font-family:inherit}
+.zapform button{background:#075e54;color:#fff;border:0;border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:var(--suave);font-size:.82rem;padding:24px}
+</style></head><body>
+<div class="topo"><div class="in"><a class="marca" href="index.html"><span class="logo">💜</span><b>Juntas Somos Mais Fortes<small>Recife · PE</small></b></a>
+<nav><a class="" href="index.html">Início</a><a class="" href="transparencia.html">Transparência</a><a class="" href="quero-ajudar.html">Quero ajudar</a><a class="" href="inclusao.html">Inclusão</a><a class="on" href="gestao.html">Gestão</a><a class=" zapnav" href="whatsapp-coordenadora.html">💬 WhatsApp</a></nav></div></div>
+<div class="faixa">Protótipo de hackathon · <b>todos os dados são sintéticos (fictícios)</b> · código gerado com IA (Claude Code)</div>
+<div class="faixa" style="background:#e9f7ef;color:#14532d;border-color:#bfe5cd">🌐 Versão online para avaliação · gerada automaticamente do código · o WhatsApp funciona como demonstração guiada</div><main>
+<div class="cabeca"><h1>Olá, Célia 💜</h1>
+<span class="explica">12/12/2026 · acesso de demonstração · <a href="gestao.html">sair</a></span></div>
+<nav class="subabas"><a class="" href="gestao-hoje.html">Hoje</a><a class="" href="gestao-planejamento.html">Planejamento</a><a class="" href="gestao-alertas.html">Alertas (18)</a><a class="on" href="gestao-equipe.html">Equipe</a><a class="" href="gestao-dinheiro.html">Dinheiro</a><a class="" href="gestao-atendimentos.html">Atendimentos</a><a class="" href="gestao-metas.html">Metas</a><a class="" href="gestao-reunioes.html">Reuniões</a></nav>
+<div class="card"><div class="barra"><div class="rot"><span>Equipe toda</span><b>28 de 56 h (50%)</b></div><div class="trilho"><div class="cheio " style="width:50.0%"></div></div></div></div>
+<h2>Quem está com tarefa (14 a 18/12)</h2><div class="card"><div class="barra"><div class="rot"><span>Ana Paula Souza</span><b>3 de 3 h</b></div><div class="trilho"><div class="cheio " style="width:100.0%"></div></div></div><div class="barra"><div class="rot"><span>Bianca Lima</span><b>2 de 8 h</b></div><div class="trilho"><div class="cheio " style="width:25.0%"></div></div></div><div class="barra"><div class="rot"><span>Daniela Alves</span><b>4 de 8 h</b></div><div class="trilho"><div class="cheio " style="width:50.0%"></div></div></div><div class="barra"><div class="rot"><span>Elaine Barbosa</span><b>3 de 4 h</b></div><div class="trilho"><div class="cheio " style="width:75.0%"></div></div></div><div class="barra"><div class="rot"><span>Gabriela Melo</span><b>3 de 4 h</b></div><div class="trilho"><div class="cheio " style="width:75.0%"></div></div></div><div class="barra"><div class="rot"><span>Natália Santana</span><b>8 de 6 h</b></div><div class="trilho"><div class="cheio perigo" style="width:100.0%"></div></div></div><div class="barra"><div class="rot"><span>Renata Dias</span><b>2 de 3 h</b></div><div class="trilho"><div class="cheio " style="width:66.7%"></div></div></div>
+<p class="explica">Livres esta semana: Fernanda, Helena, Isabela, Juliana, Kátia, Larissa, Patrícia, Sabrina.</p></div>
+<h2>Tarefas da semana</h2>
+<table><tr><th>Dia</th><th>Tarefa</th><th>Quem</th><th>Horas</th></tr><tr><td>14/12</td><td>Prestação de contas da feira</td><td>Elaine</td><td>3 h</td></tr><tr><td>14/12</td><td>Recolher barracas e materiais</td><td><b class=vermelho-txt>sem responsável</b></td><td>3 h</td></tr><tr><td>15/12</td><td>Oficina de costura (terça 14h)</td><td>Daniela</td><td>4 h</td></tr><tr><td>15/12</td><td>Apoio na oficina de costura</td><td>Gabriela</td><td>3 h</td></tr><tr><td>15/12</td><td>Atualizar lista de voluntárias reserva</td><td>Bianca</td><td>2 h</td></tr><tr><td>16/12</td><td>Divulgar palestra de janeiro no grupo</td><td>Natália</td><td>4 h</td></tr><tr><td>16/12</td><td>Fotos e depoimentos da feira</td><td>Natália</td><td>4 h</td></tr><tr><td>17/12</td><td>Organizar pauta com dúvidas das mães</td><td>Renata</td><td>2 h</td></tr><tr><td>18/12</td><td>Roda de conversa (última sexta)</td><td>Ana</td><td>3 h</td></tr></table></main>
+<footer>Código MIT · Documentação CC BY 4.0 · Hackathon Impacto Social, IA &amp; Gestão de Projetos 2026</footer>
+</body></html>

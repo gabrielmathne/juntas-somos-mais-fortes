@@ -26,7 +26,7 @@
 | Critério (peso) | O que a banca encontra |
 |---|---|
 | **Diagnóstico do Problema & Impacto (25%)** | [`spec.md`](spec.md) §1 com a dor medida nos dados: decisões sem dono, base real de ~51 atendimentos contra os "80, 90" percebidos, meta irrealista, 56 h de capacidade. [`charter.md`](charter.md) traz beneficiárias e indicadores de impacto com linha de base e meta. |
-| **Viabilidade Técnica & Execução (25%)** | Protótipo funcionando, sem dependências (`python -m app.web`). **34 testes de aceite** executados ([`evidencias/testes_unittest.txt`](evidencias/testes_unittest.txt)). As 3 cenas da demo foram verificadas no navegador. Plano de migração para o Firebase. |
+| **Viabilidade Técnica & Execução (25%)** | **Versão online no GitHub Pages**, que abre direto pelo link, publicada por workflow que roda os testes antes. Protótipo completo sem dependências (`python -m app.web`). **35 testes de aceite** executados ([`evidencias/testes_unittest.txt`](evidencias/testes_unittest.txt)). As 3 cenas da demo foram verificadas no navegador. Plano de migração para o Firebase. |
 | **Arquitetura de Negócios & Custos (20%)** | README §7: arquitetura no Firebase. [`custos-e-sustentabilidade.md`](custos-e-sustentabilidade.md): custo mensal estimado por item, quem paga e modelo de sustentabilidade. |
 | **Implementação & Gestão de Mudanças (15%)** | [`gestao-de-mudancas.md`](gestao-de-mudancas.md): piloto de 4 semanas, treinamento por áudio, papéis, resistências e mitigação, indicadores de adoção. Roteiro técnico no README §7.7. |
 | **Pitch de Defesa & Articulação (15%, só Fase 2)** | Roteiro das 3 cenas no README §4. A apresentação em PDF/PPT é opcional. |
