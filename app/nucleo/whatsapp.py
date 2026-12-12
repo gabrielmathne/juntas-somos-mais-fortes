@@ -9,7 +9,7 @@ import re
 import unicodedata
 from datetime import datetime
 
-from . import atas, financeiro, indicadores, riscos
+from . import atas, financeiro, indicadores, planejamento, riscos
 from .dados import HOJE, PROXIMA_REUNIAO
 
 PERSONAS = {
@@ -62,9 +62,16 @@ class WhatsAppSimulado:
         self.estado = estado
         self.conversas = {p: [] for p in PERSONAS}
         self.pendentes_sem_dono = []
+        self.etapa_plano = None
+        self.respostas_plano = {}
+        if not estado.planejamento:
+            estado.planejamento = planejamento.gerar_matriz(
+                planejamento.respostas_da_entrevista(estado.entrevista), estado)
+            estado.planejamento["origem"] = "entrevista"
         boas_vindas = {
-            "coordenadora": "Oi, Célia! 💜 Sou o assistente da Juntas. Mande um áudio da reunião, "
-                            "registre um gasto (ex.: 'gastei 120 em lanche da roda') ou peça 'alertas', 'resumo' ou 'pauta'.",
+            "coordenadora": "Oi, Célia! 💜 Sou o assistente da Juntas. Escreva *planejar* para montarmos juntas o plano de 2027 "
+                            "com 5 perguntas simples. Também posso receber o áudio da reunião, registrar gastos "
+                            "(ex.: 'gastei 120 em lanche da roda') ou mandar 'alertas', 'resumo' e 'pauta'.",
             "voluntaria": "Oi, Bianca! Aqui você recebe suas tarefas. Responda 'minhas tarefas', 'feito' ou 'não vou poder'.",
             "mae": "Oi! 💜 Aqui é a Juntas Somos Mais Fortes. Pode mandar sua dúvida que ela vai para a próxima reunião "
                    "e vira tema das nossas palestras. Não precisa mandar documento nenhum.",
@@ -100,6 +107,14 @@ class WhatsAppSimulado:
         if audio_id:
             return self._audio_reuniao(audio_id)
         t = _norm(texto)
+        if self.etapa_plano is not None:
+            return self._responder_plano(texto)
+        if t.strip() in ("planejar", "planejamento", "plano"):
+            return self._iniciar_plano()
+        if t.strip() == "aprovar" and self.estado.planejamento.get("status") == "rascunho":
+            self.estado.planejamento["status"] = "aprovado"
+            return self._bot("coordenadora", "✅ Plano aprovado! Ele já está no painel, aba *Planejamento*. "
+                                             "Toda segunda eu mando as tarefas da semana para cada voluntária.")
         atribuicao = re.match(r"^(.+?)\s*:\s*([a-zà-ú]+)\s*$", texto.strip(), re.IGNORECASE)
         if atribuicao and self.pendentes_sem_dono:
             return self._atribuir(atribuicao.group(1), atribuicao.group(2))
@@ -113,8 +128,47 @@ class WhatsAppSimulado:
             return self._bot("coordenadora", self.resumo_semana())
         if "pauta" in t:
             return self._bot("coordenadora", self.pauta())
-        return self._bot("coordenadora", "Posso ajudar com: 🎙️ áudio da reunião · 'gastei 50 em lanche da roda' · "
+        return self._bot("coordenadora", "Posso ajudar com: 'planejar' · 🎙️ áudio da reunião · 'gastei 50 em lanche da roda' · "
                                          "'recebi 300 de doação' · 'alertas' · 'resumo' · 'pauta'.")
+
+    def _iniciar_plano(self):
+        self.etapa_plano, self.respostas_plano = 0, {}
+        self._bot("coordenadora", "Vamos montar o plano de 2027 juntas! São 5 perguntas rápidas. "
+                                  "Pode responder por escrito ou por áudio, do seu jeito. 💜")
+        return self._bot("coordenadora", planejamento.PERGUNTAS[0][1])
+
+    def sugestao_plano(self):
+        """Resposta sugerida para a pergunta atual (vinda da entrevista sintética), para a demo."""
+        if self.etapa_plano is None:
+            return None
+        chave = planejamento.PERGUNTAS[self.etapa_plano][0]
+        if chave == "horas":
+            return "Acho que umas 30 horas por semana"
+        return planejamento.respostas_da_entrevista(self.estado.entrevista)[chave]
+
+    def _responder_plano(self, texto):
+        if _norm(texto).strip() == "cancelar":
+            self.etapa_plano = None
+            return self._bot("coordenadora", "Tudo bem, paramos por aqui. É só escrever *planejar* para recomeçar.")
+        chave = planejamento.PERGUNTAS[self.etapa_plano][0]
+        self.respostas_plano[chave] = texto
+        self.etapa_plano += 1
+        if self.etapa_plano < len(planejamento.PERGUNTAS):
+            return self._bot("coordenadora", planejamento.PERGUNTAS[self.etapa_plano][1])
+        self.etapa_plano = None
+        m = planejamento.gerar_matriz(self.respostas_plano, self.estado)
+        m["origem"] = "whatsapp"
+        self.estado.planejamento = m
+        linhas = ["🗺️ *Seu plano de 2027 (rascunho)*", "", f"*Missão:* {m['missao']}", f"*Visão:* {m['visao']}", "",
+                  "*Objetivos e metas:*"]
+        for i, o in enumerate(m["objetivos"], 1):
+            meta = o["meta"]["meta_smart"] if o["meta"] else "meta a definir"
+            linhas.append(f"{i}. {o['objetivo']}\n   🎯 {meta}")
+        self._bot("coordenadora", "\n".join(linhas))
+        if m["aviso_horas"]:
+            self._bot("coordenadora", "⚠️ " + m["aviso_horas"])
+        return self._bot("coordenadora", "Está bom assim? Responda *aprovar* ou me diga o que mudar. "
+                                         "O plano completo, com ações e tarefas, está no painel (aba Planejamento).")
 
     def _audio_reuniao(self, audio_id):
         audio = next((a for a in self.estado.audios if a["id"] == audio_id), None)

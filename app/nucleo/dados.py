@@ -44,6 +44,8 @@ class Estado:
     plano_semanal: list
     audios: list
     entrevista: list
+    plano_5w2h: list = field(default_factory=list)
+    planejamento: dict = field(default_factory=dict)
     contatos: list = field(default_factory=list)
     atas_whatsapp: list = field(default_factory=list)
     notificacoes: list = field(default_factory=list)
@@ -76,4 +78,5 @@ def carregar(pasta=PASTA_DADOS):
         plano_semanal=ler_csv("plano_semanal.csv", pasta),
         audios=audios,
         entrevista=ler_csv("entrevista_gestora_transcricao.csv", pasta),
+        plano_5w2h=ler_csv("plano_acao_5w2h.csv", pasta),
     )

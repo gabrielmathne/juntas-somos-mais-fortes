@@ -15,60 +15,105 @@ from .nucleo.whatsapp import PERSONAS, WhatsAppSimulado
 e = html.escape
 
 CSS = """
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#2b2233;background:#faf7fc;line-height:1.5}
-a{color:#6b2fa3}header{background:#6b2fa3;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-header b{font-size:1.15rem;margin-right:auto}header a{color:#fff;text-decoration:none;font-weight:600;opacity:.9}header a:hover{opacity:1;text-decoration:underline}
-.faixa{background:#fff4d6;color:#6a5100;text-align:center;font-size:.85rem;padding:6px}
-main{max-width:1080px;margin:0 auto;padding:24px 18px 60px}h1{font-size:1.8rem;margin:.2em 0}h2{margin-top:1.6em;font-size:1.3rem}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 1px 4px #0001}
-.kpi{font-size:1.7rem;font-weight:700;color:#6b2fa3}.kpi small{display:block;font-size:.85rem;color:#665;font-weight:400}
-.btn{display:inline-block;background:#6b2fa3;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:1rem;font-weight:600;text-decoration:none;cursor:pointer}
-.btn.zap{background:#1fa855}.btn.claro{background:#efe6f7;color:#4b1f75}
-.barra{margin:8px 0}.barra .rot{display:flex;justify-content:space-between;font-size:.92rem}
-.barra .trilho{background:#eee3f5;border-radius:8px;height:14px;overflow:hidden}.barra .cheio{background:#8d4fc8;height:100%}
-.barra .cheio.alerta{background:#d9822b}.barra .cheio.perigo{background:#c8344a}
-.alerta-item{border-left:5px solid #ccc;background:#fff;border-radius:10px;padding:10px 14px;margin:8px 0}
-.alerta-item.alta{border-color:#c8344a}.alerta-item.media{border-color:#d9822b}.alerta-item.baixa{border-color:#3d7bd9}
-.alerta-item .sug{color:#1d6b3a;font-weight:600}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}td,th{padding:8px 10px;border-bottom:1px solid #f0e8f5;text-align:left;font-size:.92rem}th{background:#f3ebf9}
-.explica{color:#5a5163;font-size:.95rem}.tag{display:inline-block;background:#efe6f7;border-radius:999px;padding:1px 10px;font-size:.8rem}
-form.campos label{display:block;margin:10px 0 4px;font-weight:600}form.campos input,form.campos select,form.campos textarea{width:100%;padding:10px;border:1px solid #d8c9e6;border-radius:10px;font-size:1rem}
-.zapwrap{max-width:520px;margin:0 auto;background:#e5ddd5;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #0002}
-.zaptopo{background:#075e54;color:#fff;padding:12px 16px;font-weight:600}.zapmsgs{padding:14px;min-height:380px;max-height:62vh;overflow-y:auto}
-.msg{max-width:85%;padding:8px 11px;border-radius:10px;margin:6px 0;white-space:pre-wrap;font-size:.93rem;box-shadow:0 1px 1px #0001}
-.msg.bot{background:#fff}.msg.pessoa{background:#dcf8c6;margin-left:auto}.msg .h{display:block;text-align:right;font-size:.7rem;color:#888}
-.zapform{display:flex;gap:8px;padding:10px;background:#f0f0f0}.zapform input{flex:1;padding:10px 14px;border-radius:999px;border:0;font-size:1rem}
-.zapform button{background:#075e54;color:#fff;border:0;border-radius:999px;padding:0 16px;font-weight:600;cursor:pointer}
-.abas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}.abas a{padding:6px 12px;border-radius:999px;background:#efe6f7;text-decoration:none;font-size:.9rem}.abas a.on{background:#6b2fa3;color:#fff}
-.rapidas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px auto;max-width:620px}.rapidas button{background:#fff;border:1px solid #cbb6de;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.85rem}
-footer{text-align:center;color:#776;font-size:.85rem;padding:20px}
-.subabas{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid #ece3f3;margin:14px 0 22px}
-.subabas a{padding:10px 16px;text-decoration:none;color:#5a5163;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-2px}
-.subabas a.on{color:#6b2fa3;border-color:#6b2fa3}
+:root{--roxo:#5b2a91;--roxo2:#7c4dbb;--lilas:#f1eaf8;--lilas2:#e4d6f2;--texto:#231b2e;--suave:#6b6276;--fundo:#f7f5fa;
+--verde:#14804a;--laranja:#c96d12;--vermelho:#c0303f;--azul:#2f6fca;--raio:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;font-size:16px}
+a{color:var(--roxo)}
+.topo{background:#fff;border-bottom:1px solid #ece6f3;position:sticky;top:0;z-index:5}
+.topo .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texto);margin-right:auto}
+.marca .logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#7c4dbb,#5b2a91);display:grid;place-items:center;color:#fff;font-size:20px}
+.marca b{font-size:1.05rem;line-height:1.1}.marca small{display:block;color:var(--suave);font-weight:400;font-size:.78rem}
+.topo nav{display:flex;flex-wrap:wrap;gap:4px}
+.topo nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--suave);font-weight:600;font-size:.93rem}
+.topo nav a:hover{background:var(--lilas);color:var(--roxo)}.topo nav a.on{background:var(--lilas);color:var(--roxo)}
+.topo nav a.zapnav{background:#e7f6ec;color:var(--verde)}
+.faixa{background:#fff8e1;color:#6a5100;text-align:center;font-size:.8rem;padding:5px 10px;border-bottom:1px solid #f3e6b5}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 70px}
+h1{font-size:2rem;line-height:1.2;margin:.1em 0 .3em;letter-spacing:-.01em}h2{font-size:1.25rem;margin:2em 0 .7em;color:#33234a}h3{margin:.2em 0 .6em;font-size:1.02rem}
+.explica{color:var(--suave);font-size:.95rem;margin-top:0}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.grade.dois{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border-radius:var(--raio);padding:18px 20px;border:1px solid #ece6f3}
+.kpi{font-size:1.75rem;font-weight:700;color:var(--roxo);line-height:1.15}
+.rotulo{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700;margin-bottom:4px}
+.card small{color:var(--suave)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--roxo);color:#fff;border:0;border-radius:999px;padding:13px 24px;font-size:1rem;font-weight:700;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn.zap{background:#1c9d55}.btn.claro{background:#fff;color:var(--roxo);border:2px solid var(--lilas2)}
+.hero{background:linear-gradient(135deg,#5b2a91 0%,#8a55c9 100%);color:#fff;border-radius:24px;padding:42px 36px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.hero h1{color:#fff;font-size:2.3rem}.hero p{color:#efe6fa;font-size:1.08rem;max-width:560px}.hero .btn.claro{border-color:#fff}
+.hero .caixa{background:#ffffff1f;border:1px solid #ffffff38;border-radius:18px;padding:18px 20px}
+.hero .caixa div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff26}.hero .caixa div:last-child{border:0}
+.hero .caixa b{font-size:1.25rem}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:28px 22px}.hero h1{font-size:1.8rem}}
+.passos{counter-reset:p}.passo{display:flex;gap:14px;align-items:flex-start}
+.passo .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lilas);color:var(--roxo);font-weight:800;display:grid;place-items:center}
+.barra{margin:10px 0}.barra .rot{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;margin-bottom:3px}
+.barra .trilho{background:var(--lilas);border-radius:8px;height:12px;overflow:hidden}.barra .cheio{background:var(--roxo2);height:100%;border-radius:8px}
+.barra .cheio.alerta{background:var(--laranja)}.barra .cheio.perigo{background:var(--vermelho)}
+.alerta-item{border-left:5px solid #ccc;background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0;border-top:1px solid #f0ebf5;border-right:1px solid #f0ebf5;border-bottom:1px solid #f0ebf5}
+.alerta-item.alta{border-left-color:var(--vermelho)}.alerta-item.media{border-left-color:var(--laranja)}.alerta-item.baixa{border-left-color:var(--azul)}
+.alerta-item .sug{color:var(--verde);font-weight:600;font-size:.93rem}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #ece6f3}
+td,th{padding:10px 12px;border-bottom:1px solid #f2edf6;text-align:left;font-size:.92rem;vertical-align:top}th{background:#faf7fd;color:var(--suave);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;background:var(--lilas);color:var(--roxo);border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:600}
+.tag.verde{background:#e3f4ea;color:var(--verde)}.tag.laranja{background:#fdf0e1;color:var(--laranja)}
+form.campos label{display:block;margin:12px 0 4px;font-weight:600}
+form.campos input,form.campos select,form.campos textarea{width:100%;padding:12px;border:1px solid var(--lilas2);border-radius:12px;font-size:1rem;font-family:inherit}
+.subabas{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}
+.subabas a{padding:9px 16px;text-decoration:none;color:var(--suave);font-weight:600;border-radius:999px;background:#fff;border:1px solid #ece6f3;font-size:.93rem}
+.subabas a.on{color:#fff;background:var(--roxo);border-color:var(--roxo)}
 .cabeca{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}.cabeca h1{margin:0}
-.rotulo{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#7a6f84;font-weight:600}
-.card .kpi{margin:4px 0 2px}.card small{color:#6d6377}
-a.card.atalho{text-decoration:none;color:inherit;transition:transform .1s,box-shadow .1s}a.card.atalho:hover{transform:translateY(-2px);box-shadow:0 4px 12px #6b2fa322}
-a.card.vermelho{border-top:4px solid #c8344a}a.card.vermelho .kpi{color:#c8344a}
+a.card.atalho{text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}a.card.atalho:hover{transform:translateY(-2px);box-shadow:0 8px 20px #5b2a9118}
+a.card.vermelho{border-top:4px solid var(--vermelho)}a.card.vermelho .kpi{color:var(--vermelho)}
 .card.mini .kpi{font-size:1.4rem}
-details.grupo{margin:10px 0}details summary{cursor:pointer;font-weight:700;padding:8px 0;font-size:1.05rem}
-.ponto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#8d4fc8}.ponto.alerta{background:#d9822b}.ponto.perigo{background:#c8344a}
-.vermelho-txt{color:#c8344a}.verde-txt{color:#1d6b3a;font-weight:600}
-h2{color:#3d2a52}
+details.grupo{margin:10px 0}details summary{cursor:pointer;font-weight:700;padding:8px 0;font-size:1.02rem}
+.ponto{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--roxo2)}.ponto.alerta{background:var(--laranja)}.ponto.perigo{background:var(--vermelho)}
+.vermelho-txt{color:var(--vermelho)}.verde-txt{color:var(--verde);font-weight:600}
+.matriz-topo{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.matriz-topo{grid-template-columns:1fr}}
+.matriz-topo .card{background:linear-gradient(135deg,#fff,#f6f0fc)}.matriz-topo p{font-size:1.08rem;margin:.2em 0 0}
+.objetivo{border-left:5px solid var(--roxo2)}.objetivo .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--roxo);color:#fff;font-weight:800;font-size:.9rem;margin-right:8px}
+.fluxo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}@media(max-width:900px){.fluxo{grid-template-columns:1fr}}
+.fluxo>div{background:#faf7fd;border-radius:12px;padding:12px 14px}.fluxo ul{margin:.3em 0 0;padding-left:1.1em;font-size:.9rem}
+/* WhatsApp simulado */
+.zapapp{display:grid;grid-template-columns:300px 1fr;max-width:980px;margin:0 auto;background:#fff;border-radius:20px;overflow:hidden;border:1px solid #e3dceb;box-shadow:0 10px 30px #2b1d4014;min-height:600px}
+@media(max-width:820px){.zapapp{grid-template-columns:1fr}.zaplista{display:flex;overflow-x:auto}.zaplista a{min-width:200px}}
+.zaplista{background:#fff;border-right:1px solid #eee}.zaplista .titulo{background:#075e54;color:#fff;padding:16px;font-weight:700}
+.zaplista a{display:flex;gap:10px;padding:12px 14px;border-bottom:1px solid #f1f1f1;text-decoration:none;color:var(--texto)}
+.zaplista a.on{background:#f0f2f5}.zaplista .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#e9e1f3}
+.zaplista .nm{font-weight:700;font-size:.93rem}.zaplista .ult{font-size:.8rem;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.zapchat{display:flex;flex-direction:column;background:#efeae2}
+.zaptopo{background:#075e54;color:#fff;padding:12px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.zaptopo small{display:block;font-weight:400;opacity:.85;font-size:.78rem}
+.zapmsgs{padding:16px;flex:1;min-height:340px;max-height:58vh;overflow-y:auto}
+.msg{max-width:82%;padding:8px 11px;border-radius:10px;margin:6px 0;white-space:pre-wrap;font-size:.93rem;box-shadow:0 1px 1px #0000001a}
+.msg.bot{background:#fff;border-top-left-radius:2px}.msg.pessoa{background:#d9fdd3;margin-left:auto;border-top-right-radius:2px}
+.msg .h{display:block;text-align:right;font-size:.68rem;color:#8a8a8a}
+.sugestoes{padding:8px 12px;background:#f7f7f7;border-top:1px solid #e7e7e7}
+.sugestoes .rotulo{margin:0 0 6px}.sugestoes form{display:inline}
+.sugestoes button{background:#fff;border:1px solid #cfc2de;color:#3d2a52;border-radius:999px;padding:6px 12px;margin:3px 2px;cursor:pointer;font-size:.84rem;font-family:inherit}
+.sugestoes button:hover{background:var(--lilas)}.sugestoes button.audio{border-color:#9ad3b0;background:#effaf3}
+.zapform{display:flex;gap:8px;padding:10px;background:#f0f2f5}
+.zapform input{flex:1;padding:12px 16px;border-radius:999px;border:0;font-size:1rem;font-family:inherit}
+.zapform button{background:#075e54;color:#fff;border:0;border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer}
+footer{text-align:center;color:var(--suave);font-size:.82rem;padding:24px}
 """
 
-MENU = [("/", "Início"), ("/whatsapp", "WhatsApp"), ("/transparencia", "Transparência"),
-        ("/quero-ajudar", "Quero ajudar"), ("/acessibilidade", "Acessibilidade e inclusão"), ("/admin", "Administração")]
+MENU = [("/", "Início"), ("/transparencia", "Transparência"), ("/quero-ajudar", "Quero ajudar"),
+        ("/acessibilidade", "Inclusão"), ("/admin", "Gestão"), ("/whatsapp", "💬 WhatsApp")]
 
 
-def pagina(titulo, corpo):
-    menu = "".join(f'<a href="{h}">{t}</a>' for h, t in MENU)
+def pagina(titulo, corpo, ativo=""):
+    menu = "".join(
+        f'<a class="{"on" if h == ativo else ""}{" zapnav" if h == "/whatsapp" else ""}" href="{h}">{t}</a>'
+        for h, t in MENU)
     return f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(titulo)} · Juntas Somos Mais Fortes</title>
 <style>{CSS}</style></head><body>
-<header><b>💜 Juntas Somos Mais Fortes</b>{menu}</header>
-<div class="faixa">Protótipo de hackathon · <b>todos os dados são sintéticos (fictícios)</b> · feito com IA (Claude Code)</div>
+<div class="topo"><div class="in"><a class="marca" href="/"><span class="logo">💜</span><b>Juntas Somos Mais Fortes<small>Recife · PE</small></b></a>
+<nav>{menu}</nav></div></div>
+<div class="faixa">Protótipo de hackathon · <b>todos os dados são sintéticos (fictícios)</b> · código gerado com IA (Claude Code)</div>
 <main>{corpo}</main>
 <footer>Código MIT · Documentação CC BY 4.0 · Hackathon Impacto Social, IA &amp; Gestão de Projetos 2026</footer>
 </body></html>"""
@@ -137,28 +182,34 @@ class App:
         base = (ind.linha_base(self.estado.atendimentos, "Oficinas de capacitação") or 0) + \
                (ind.linha_base(self.estado.atendimentos, "Roda de conversa") or 0)
         corpo = f"""
+<section class="hero"><div>
 <h1>Juntas, nenhuma mãe fica sozinha.</h1>
-<p class="explica">Apoiamos mulheres e mães, muitas delas chefes de família e mães de crianças neurodivergentes,
-com oficinas de geração de renda, rodas de conversa, palestras de inclusão e a feira solidária. Recife/PE.</p>
-<p><a class="btn zap" href="/whatsapp">💬 Falar com a gente no WhatsApp</a>
-&nbsp;<a class="btn claro" href="/quero-ajudar">Quero ser voluntária ou doar</a></p>
-<p class="explica">O WhatsApp é o nosso canal principal: sem aplicativo, sem senha, do jeito que você já usa.</p>
+<p>Apoiamos mulheres e mães de Recife, muitas chefes de família e mães de crianças neurodivergentes, com oficinas
+de geração de renda, rodas de conversa, palestras de inclusão e a feira solidária.</p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><a class="btn zap" href="/whatsapp">💬 Falar no WhatsApp</a>
+<a class="btn claro" href="/quero-ajudar">Quero ajudar</a></p></div>
+<div class="caixa"><span class="rotulo" style="color:#e9dcf8">Em 2026 (dados sintéticos)</span>
+<div><span>Atendimentos por mês</span><b>~{base:.0f}</b></div>
+<div><span>Aplicado nos projetos</span><b>{fin.brl(tot['saidas'])}</b></div>
+<div><span>Voluntárias ativas</span><b>{len(ind.voluntarias_ativas(self.estado.voluntarias))}</b></div>
+<div><span>Palestras de inclusão</span><b>{sum(1 for p in self.estado.palestras if p['status'] == 'realizada')}</b></div>
+</div></section>
+
+<h2>Como funciona</h2>
 <div class="grade">
- <div class="card"><div class="kpi">~{base:.0f}<small>atendimentos por mês em oficinas e rodas (2026)</small></div></div>
- <div class="card"><div class="kpi">{fin.brl(tot['saidas'])}<small>aplicados nos projetos em 2026</small></div></div>
- <div class="card"><div class="kpi">{len(ind.voluntarias_ativas(self.estado.voluntarias))}<small>voluntárias ativas</small></div></div>
- <div class="card"><div class="kpi">{sum(1 for p in self.estado.palestras if p['status'] == 'realizada')}<small>palestras de inclusão realizadas</small></div></div>
+ <div class="card passo"><span class="n">1</span><div><b>Tudo pelo WhatsApp</b><p class="explica">Sem aplicativo e sem senha. Mães, voluntárias e doadores falam com a ONG pelo número que já conhecem.</p></div></div>
+ <div class="card passo"><span class="n">2</span><div><b>A gestão se organiza sozinha</b><p class="explica">O áudio da reunião vira tarefas com responsável e prazo, e o sistema avisa o que está em risco.</p></div></div>
+ <div class="card passo"><span class="n">3</span><div><b>Transparência aberta</b><p class="explica">Qualquer pessoa vê para onde vai cada real e quanto custa atender cada mãe.</p></div></div>
 </div>
+
 <h2>O que fazemos</h2>
 <div class="grade">
- <div class="card"><b>🧵 Oficina de costura</b><p class="explica">Toda terça, 14h. Aprender um ofício para gerar renda.</p></div>
- <div class="card"><b>🗣️ Roda de conversa</b><p class="explica">Última sexta do mês. Acolhimento entre mães.</p></div>
- <div class="card"><b>🛍️ Feira solidária</b><p class="explica">Venda do que é produzido nas oficinas.</p></div>
- <div class="card"><b>🤝 Palestras de inclusão</b><p class="explica">Abertas a todas as pessoas. <a href="/acessibilidade">Saiba mais</a>.</p></div>
-</div>
-<h2>Transparência</h2>
-<p>Veja para onde vai cada real doado: <a href="/transparencia">painel de transparência</a>.</p>"""
-        return pagina("Início", corpo)
+ <div class="card"><span class="rotulo">Toda terça, 14h</span><b>🧵 Oficina de costura</b><p class="explica">Aprender um ofício para gerar renda.</p></div>
+ <div class="card"><span class="rotulo">Última sexta do mês</span><b>🗣️ Roda de conversa</b><p class="explica">Acolhimento entre mães.</p></div>
+ <div class="card"><span class="rotulo">Trimestral</span><b>🛍️ Feira solidária</b><p class="explica">Venda do que é produzido nas oficinas.</p></div>
+ <div class="card"><span class="rotulo">Aberta a todos</span><b>🤝 Palestras de inclusão</b><p class="explica"><a href="/acessibilidade">Como acolher pessoas no espectro autista →</a></p></div>
+</div>"""
+        return pagina("Início", corpo, "/")
 
     # --------------------------------------------------------- transparência
     def transparencia(self, aba="resumo"):
@@ -223,7 +274,7 @@ com oficinas de geração de renda, rodas de conversa, palestras de inclusão e 
 <p class="explica">Abril sem registro da roda de conversa. Dezembro inclui a estimativa da feira.</p></div>
 <details class="card" style="margin-top:16px"><summary>Ver entradas e saídas mês a mês</summary>
 <table><tr><th>Mês</th><th>Entrou</th><th>Saiu</th><th></th></tr>{linhas_fin}</table></details>"""
-        return pagina("Transparência", corpo)
+        return pagina("Transparência", corpo, "/transparencia")
 
     # ---------------------------------------------------------- quero ajudar
     def quero_ajudar(self, enviado=None):
@@ -243,7 +294,7 @@ com oficinas de geração de renda, rodas de conversa, palestras de inclusão e 
 <label>O que você sabe fazer ou como quer apoiar? (opcional)</label>
 <textarea name="mensagem" rows="3" maxlength="400" placeholder="Ex.: costura, divulgação, 3 horas no sábado..."></textarea>
 <p><button class="btn" type="submit">Enviar</button></p></form>"""
-        return pagina("Quero ajudar", corpo)
+        return pagina("Quero ajudar", corpo, "/quero-ajudar")
 
     def registrar_contato(self, tipo, nome, contato, mensagem):
         tipo = "voluntaria" if tipo != "doador" else "doador"
@@ -283,7 +334,7 @@ não substitui o acompanhamento de profissionais de saúde e educação.</p>
 <p class="explica">Abertas e gratuitas. Os temas vêm das dúvidas que as mães mandam pelo WhatsApp (de forma anônima).</p>
 <table><tr><th>Data</th><th>Tema</th><th>Formato</th><th>Situação</th></tr>{pal}</table>
 <p><a class="btn zap" href="/whatsapp?p=mae">💬 Mandar uma dúvida pelo WhatsApp</a></p>"""
-        return pagina("Acessibilidade e inclusão", corpo)
+        return pagina("Acessibilidade e inclusão", corpo, "/acessibilidade")
 
     # ---------------------------------------------------------------- admin
     def admin_entrada(self):
@@ -294,7 +345,7 @@ não substitui o acompanhamento de profissionais de saúde e educação.</p>
 <p class="explica"><b>Esqueceu o acesso?</b> Na versão real, a recuperação é feita em <b>duas etapas pelo número de telefone</b>:
 (1) um código de uso único chega por SMS/WhatsApp no celular cadastrado da coordenadora e (2) a segunda administradora
 confirma a troca. Nenhuma biometria é guardada. No protótipo não há senha nem credencial real.</p></div>"""
-        return pagina("Administração", corpo)
+        return pagina("Administração", corpo, "/admin")
 
     def admin(self, aba="hoje"):
         s = self.estado
@@ -302,8 +353,9 @@ confirma a troca. Nenhuma biometria é guardada. No protótipo não há senha ne
         urgentes = [a for a in alertas if a.gravidade == "alta"]
         oc = ind.ocupacao(s.voluntarias, s.plano_semanal)
         tot = fin.totais(s.lancamentos)
-        itens = [("hoje", "Hoje"), ("alertas", f"Alertas ({len(alertas)})"), ("equipe", "Equipe"),
-                 ("dinheiro", "Dinheiro"), ("metas", "Metas"), ("reunioes", "Reuniões")]
+        itens = [("hoje", "Hoje"), ("planejamento", "Planejamento"), ("alertas", f"Alertas ({len(alertas)})"),
+                 ("equipe", "Equipe"), ("dinheiro", "Dinheiro"), ("atendimentos", "Atendimentos"),
+                 ("metas", "Metas"), ("reunioes", "Reuniões")]
         aba = aba if aba in dict(itens) else "hoje"
         topo = f"""
 <div class="cabeca"><h1>Olá, Célia 💜</h1>
@@ -323,9 +375,61 @@ confirma a troca. Nenhuma biometria é guardada. No protótipo não há senha ne
  <a class="card atalho" href="/admin?aba=reunioes"><span class="rotulo">Reunião de {PROXIMA_REUNIAO:%d/%m}</span>
   <div class="kpi">{len(s.duvidas)}</div><small>dúvidas das mães{f' · {novos} contato(s) novo(s)' if novos else ''}</small></a>
 </div>
+<a class="card atalho" href="/admin?aba=planejamento" style="display:block;margin-top:16px"><span class="rotulo">Plano de 2027</span>
+<b>{len(s.planejamento.get('objetivos', []))} objetivos · {'aprovado ✅' if s.planejamento.get('status') == 'aprovado' else 'rascunho, aguardando sua aprovação'}</b>
+<small> · ver missão, visão, metas e ações →</small></a>
 <h2>Faça primeiro</h2>
 {lista_alertas(urgentes[:3], compacto=True)}
 <p><a href="/admin?aba=alertas">Ver todos os {len(alertas)} alertas →</a></p>"""
+
+        elif aba == "planejamento":
+            m = s.planejamento
+            status = ('<span class="tag verde">aprovado pela coordenação</span>' if m.get("status") == "aprovado"
+                      else '<span class="tag laranja">rascunho · aguardando aprovação</span>')
+            origem = ("gerado pela conversa no WhatsApp" if m.get("origem") == "whatsapp"
+                      else "gerado a partir da entrevista com a coordenação")
+            objetivos = ""
+            for i, o in enumerate(m.get("objetivos", []), 1):
+                meta = o["meta"]
+                meta_html = (f"<b>{e(meta['meta_smart'])}</b>"
+                             f"{barra(meta['indicador'], float(meta['linha_base']), float(meta['alvo']), str(meta['linha_base']) + ' → ' + str(meta['alvo']))}"
+                             if meta else "<span class='explica'>Meta a definir</span>")
+                acoes = "".join(f"<li><b>{e(a['o_que'])}</b><br><small>Quem: {e(a['quem'])} · Quando: {e(a['quando'])}"
+                                f" · Custo: {fin.brl(float(a['quanto_custa']))}</small></li>" for a in o["acoes"]) \
+                    or "<li class='explica'>Ações a detalhar com o modelo 5W2H</li>"
+                tarefas = "".join(f"<li>{e(t['tarefa'])} · <b>{e(t['responsavel'].split()[0]) if t['responsavel'] else 'sem responsável'}</b>"
+                                  f" ({t['dia'][8:]}/{t['dia'][5:7]})</li>" for t in o["tarefas"]) \
+                    or "<li class='explica'>Sem tarefas nesta semana</li>"
+                objetivos += f"""<div class="card objetivo" style="margin-bottom:14px"><span class="num">{i}</span><b>{e(o['objetivo'])}</b>
+<div class="fluxo"><div><span class="rotulo">🎯 Meta SMART</span>{meta_html}</div>
+<div><span class="rotulo">📋 Plano de ação (5W2H)</span><ul>{acoes}</ul></div>
+<div><span class="rotulo">🗓️ Tarefas desta semana</span><ul>{tarefas}</ul></div></div></div>"""
+            aviso = f'<div class="alerta-item media">⚠️ {e(m["aviso_horas"])}</div>' if m.get("aviso_horas") else ""
+            corpo = f"""{topo}
+<p class="explica">Matriz de planejamento estratégico: {origem}. {status}<br>
+Para refazer, escreva <b>planejar</b> no WhatsApp: são 5 perguntas simples.</p>
+<div class="matriz-topo"><div class="card"><span class="rotulo">Missão · por que existimos</span><p>{e(m.get('missao', ''))}</p></div>
+<div class="card"><span class="rotulo">Visão · aonde queremos chegar</span><p>{e(m.get('visao', ''))}</p></div></div>
+{aviso}
+<h2>Objetivos → metas → ações → tarefas</h2>
+{objetivos}
+<p class="explica">Modelos usados: {', '.join(e(x['modelo']) for x in s.modelos)}.</p>"""
+
+        elif aba == "atendimentos":
+            por_prog = ind.atendimentos_por_programa(s.atendimentos)
+            cards = ""
+            for prog, serie in por_prog.items():
+                valores = [v for _, v in serie if v is not None]
+                if not valores:
+                    continue
+                maximo = max(valores)
+                barras_p = "".join(barra(nome_mes(mes), v or 0, maximo, f"{v:.0f}" if v is not None else "sem registro",
+                                         "" if v is not None else "alerta") for mes, v in serie if v is not None or prog != "Feira solidária")
+                base_p = ind.linha_base(s.atendimentos, prog)
+                cards += f'<div class="card"><span class="rotulo">{e(prog)}</span><div class="kpi">{base_p:.0f}<small style="font-size:.9rem;font-weight:400"> por mês, em média</small></div>{barras_p}</div>'
+            corpo = f"""{topo}
+<p class="explica">Relatórios de atendimento de 2026. Meses sem registro aparecem em laranja.</p>
+<div class="grade dois">{cards}</div>"""
 
         elif aba == "alertas":
             grupos = [("alta", "🔴 Urgente"), ("media", "🟡 Atenção"), ("baixa", "🔵 Para acompanhar")]
@@ -407,41 +511,62 @@ confirma a troca. Nenhuma biometria é guardada. No protótipo não há senha ne
 {atas_zap or "<p class='explica'>Nenhuma ainda. Mande um áudio da reunião no WhatsApp.</p>"}
 <details class="card" style="margin-top:16px"><summary>Ver atas anteriores (ago a dez)</summary>
 <table><tr><th>Data</th><th>Pauta</th><th>Decisão</th><th>Encaminhamentos</th></tr>{hist}</table></details>"""
-        return pagina("Administração", corpo)
+        return pagina("Administração", corpo, "/admin")
 
     # -------------------------------------------------------------- whatsapp
     RAPIDAS = {
-        "coordenadora": ["alertas", "resumo", "pauta", "gastei 350 em barraca pra feira", "recebi 300 de doação", "barracas: Gabriela"],
+        "coordenadora": ["planejar", "alertas", "resumo", "pauta", "gastei 350 em barraca pra feira", "recebi 300 de doação"],
         "voluntaria": ["minhas tarefas", "não vou poder essa semana", "feito"],
         "mae": ["Meu filho fica muito agitado com barulho no mercado, o que eu faço?",
                 "Como falo com a escola sobre a minha filha?"],
         "doador": ["relatório", "quero doar"],
     }
+    AVATAR = {"coordenadora": "👩🏽‍💼", "voluntaria": "🙋🏾‍♀️", "mae": "🤱🏽", "doador": "💚"}
 
     def whatsapp(self, persona):
         persona = persona if persona in PERSONAS else "coordenadora"
-        abas = "".join(f'<a class="{"on" if p == persona else ""}" href="/whatsapp?p={p}">{e(n)}</a>' for p, n in PERSONAS.items())
-        msgs = "".join(f'<div class="msg {m["de"]}">{negrito_zap(e(m["texto"]))}<span class="h">{m["hora"]}</span></div>'
+        lista = ""
+        for p, nome in PERSONAS.items():
+            ultima = self.zap.conversas[p][-1]["texto"].replace("*", "").split("\n")[0] if self.zap.conversas[p] else ""
+            lista += (f'<a class="{"on" if p == persona else ""}" href="/whatsapp?p={p}"><span class="av">{self.AVATAR[p]}</span>'
+                      f'<span><span class="nm">{e(nome)}</span><br><span class="ult">{e(ultima)}</span></span></a>')
+        msgs = "".join(f'<div class="msg {m["de"]}">{negrito_zap(e(m["texto"]))}<span class="h">{m["hora"]} ✓✓</span></div>'
                        for m in self.zap.conversas[persona])
-        rapidas = "".join(
-            f'<form method="post" action="/whatsapp" style="display:inline"><input type="hidden" name="p" value="{persona}">'
-            f'<input type="hidden" name="texto" value="{e(r)}"><button>{e(r)}</button></form>' for r in self.RAPIDAS[persona])
-        if persona == "coordenadora":
-            rapidas = "".join(
-                f'<form method="post" action="/whatsapp" style="display:inline"><input type="hidden" name="p" value="coordenadora">'
-                f'<input type="hidden" name="audio" value="{a["id"]}"><button>🎙️ {e(a["titulo"])}</button></form>'
-                for a in self.estado.audios) + rapidas
+
+        def botao(texto, classe="", campo="texto"):
+            return (f'<form method="post" action="/whatsapp"><input type="hidden" name="p" value="{persona}">'
+                    f'<input type="hidden" name="{campo}" value="{e(texto)}"><button class="{classe}">{{rot}}</button></form>')
+
+        sugestoes = []
+        sugestao_plano = self.zap.sugestao_plano() if persona == "coordenadora" else None
+        if sugestao_plano:
+            sugestoes.append(botao(sugestao_plano).replace("{rot}", "💡 Responder: " + e(sugestao_plano[:60]) + ("…" if len(sugestao_plano) > 60 else "")))
+            sugestoes.append(botao("cancelar").replace("{rot}", "cancelar"))
+        else:
+            if persona == "coordenadora":
+                sugestoes += [botao(a["id"], "audio", "audio").replace("{rot}", "🎙️ " + e(a["titulo"])) for a in self.estado.audios]
+                if self.zap.pendentes_sem_dono:
+                    alvo = self.zap.pendentes_sem_dono[0]["tarefa"].split()[0].lower()
+                    sugestoes.append(botao(f"{alvo}: Gabriela").replace("{rot}", e(f"{alvo}: Gabriela")))
+                if self.estado.planejamento.get("origem") == "whatsapp" and self.estado.planejamento.get("status") == "rascunho":
+                    sugestoes.append(botao("aprovar").replace("{rot}", "aprovar"))
+            sugestoes += [botao(r).replace("{rot}", e(r)) for r in self.RAPIDAS[persona]]
         corpo = f"""
-<h1 style="text-align:center">WhatsApp da Juntas (simulado)</h1>
-<p class="explica" style="text-align:center">Demonstração: escolha quem está conversando. Na versão real, é o mesmo número de WhatsApp da ONG.</p>
-<div class="abas">{abas}</div>
-<div class="rapidas">{rapidas}</div>
-<div class="zapwrap"><div class="zaptopo">💜 Juntas Somos Mais Fortes · {e(PERSONAS[persona])}</div>
-<div class="zapmsgs" id="msgs">{msgs}</div>
-<form class="zapform" method="post" action="/whatsapp"><input type="hidden" name="p" value="{persona}">
-<input name="texto" placeholder="Mensagem" autocomplete="off" autofocus><button>Enviar</button></form></div>
+<div style="text-align:center;margin-bottom:18px"><h1>WhatsApp da Juntas</h1>
+<p class="explica">Simulação para a demonstração. Escolha à esquerda quem está conversando e toque numa sugestão ou escreva.
+Na versão real, todos falam com o mesmo número de WhatsApp da ONG.</p></div>
+<div class="zapapp">
+ <div class="zaplista"><div class="titulo">Conversas</div>{lista}</div>
+ <div class="zapchat">
+  <div class="zaptopo"><span class="av" style="font-size:22px">💜</span><div>Juntas Somos Mais Fortes<small>conversando com {e(PERSONAS[persona])}</small></div></div>
+  <div class="zapmsgs" id="msgs">{msgs}</div>
+  <div class="sugestoes"><span class="rotulo">Sugestões para a demo</span>{''.join(sugestoes)}</div>
+  <form class="zapform" method="post" action="/whatsapp"><input type="hidden" name="p" value="{persona}">
+  <input name="texto" placeholder="Digite uma mensagem" autocomplete="off" autofocus><button>Enviar</button></form>
+ </div>
+</div>
 <script>var m=document.getElementById('msgs');m.scrollTop=m.scrollHeight;</script>"""
-        return pagina("WhatsApp", corpo)
+        return pagina("WhatsApp", corpo, "/whatsapp")
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -161,6 +161,25 @@ def metas_smart():
              ])
 
 
+def plano_5w2h():
+    # Template "Plano de ação 5W2H" (modelos_plano_acao.csv) aplicado às metas prioritárias
+    escrever("plano_acao_5w2h.csv",
+             ["meta", "o_que", "por_que", "onde", "quando", "quem", "como", "quanto_custa"], [
+                 ["S2", "Montar lista reserva de facilitadoras de costura", "Oficina não pode ser cancelada por falta de voluntária",
+                  "Sede emprestada / WhatsApp", "até 31/01/2027", "Joana + Daniela Alves", "Convite no grupo e na feira; cadastro pelo site", 0],
+                 ["S2", "Escala mensal das terças com titular e reserva", "Saber com antecedência quem cobre cada oficina",
+                  "WhatsApp da ONG", "todo dia 25", "Célia", "O sistema avisa ausência e sugere substituta", 0],
+                 ["S2", "Comprar tecidos do 1º trimestre", "Garantir material sem estourar o orçamento",
+                  "Loja de tecidos do bairro", "fev/2027", "Célia", "Lançar o gasto no WhatsApp", 1800],
+                 ["S5", "Relatório mensal de transparência para apoiadores", "Doadores acompanham onde cada real foi aplicado",
+                  "WhatsApp + página Transparência", "todo dia 5", "Elaine Barbosa", "Relatório gerado automaticamente; revisão de 10 min", 0],
+                 ["S5", "Campanha de doação recorrente via PIX", "Ter receita previsível",
+                  "Redes e WhatsApp", "mar/2027", "Natália Santana", "Mensagem com o painel de transparência", 150],
+                 ["S4", "Calendário de 4 feiras trimestrais", "Crescer a feira sem sobrecarregar a equipe",
+                  "Praça do bairro", "mar, jun, set, dez/2027", "Joana", "Autorização pedida com 60 dias de antecedência", 6000],
+             ])
+
+
 def audios():
     dados = [
         {
@@ -200,5 +219,6 @@ if __name__ == "__main__":
     duvidas()
     plano_semanal()
     metas_smart()
+    plano_5w2h()
     audios()
     print("Dados sintéticos gerados em", DADOS)

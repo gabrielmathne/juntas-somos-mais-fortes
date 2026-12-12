@@ -16,6 +16,7 @@ Mantidos sem alteração.
 | `duvidas_maes.csv` | Dúvidas anônimas de mães | Demonstrar a pauta da reunião |
 | `plano_semanal.csv` | Tarefas da semana de 14 a 18/12 | Capacidade e sobrecarga |
 | `metas_smart.csv` | Metas SMART derivadas de `metas_rascunho.csv` | Rascunho para aprovação da ONG |
+| `plano_acao_5w2h.csv` | Planos de ação 5W2H (template do desafio) para as metas S2, S4 e S5 | Converter objetivos em ações |
 | `audios_reuniao_sinteticos.json` | Transcrições de áudios de reunião | Simular a transcrição de voz |
 
 Nomes de empresas ("Empresa Parceira A/B") e de profissionais são fictícios. Os nomes de voluntárias vêm do CSV sintético do desafio.

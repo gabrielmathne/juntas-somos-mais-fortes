@@ -6,7 +6,7 @@ Cada teste cita o cenário da spec (CA-xx) que ele comprova.
 import unittest
 from datetime import date
 
-from app.nucleo import atas, dados, financeiro, indicadores, riscos
+from app.nucleo import atas, dados, financeiro, indicadores, planejamento, riscos
 from app.nucleo.whatsapp import WhatsAppSimulado
 from app.web import App
 
@@ -176,7 +176,7 @@ class TestSite(unittest.TestCase):
 
     def test_ca29_todas_as_abas_renderizam(self):
         # Dado o painel da gestora e a transparência separados em abas Quando abro cada aba Então todas renderizam
-        for aba in ("hoje", "alertas", "equipe", "dinheiro", "metas", "reunioes"):
+        for aba in ("hoje", "planejamento", "alertas", "equipe", "dinheiro", "atendimentos", "metas", "reunioes"):
             self.assertIn("Olá, Célia", self.app.admin(aba))
         for aba in ("resumo", "projetos", "metas", "atendimentos"):
             self.assertIn("Transparência", self.app.transparencia(aba))
@@ -198,6 +198,44 @@ class TestSite(unittest.TestCase):
         p = self.app.transparencia()
         for d in self.app.estado.duvidas:
             self.assertNotIn(d["duvida"], p)
+
+
+class TestPlanejamentoGuiado(unittest.TestCase):
+    def setUp(self):
+        self.e = dados.carregar()
+        self.zap = WhatsAppSimulado(self.e)
+
+    def test_ca31_matriz_gerada_da_entrevista(self):
+        # Dado as respostas da entrevista Quando gero a matriz Então há missão, visão e objetivos ligados a metas SMART
+        m = planejamento.gerar_matriz(planejamento.respostas_da_entrevista(self.e.entrevista), self.e)
+        self.assertTrue(m["missao"].startswith("Existimos para que nenhuma mulher"))
+        self.assertIn("atender o dobro de mulheres", m["visao"])
+        self.assertEqual(m["objetivos"][0]["objetivo"], "Fortalecer as oficinas de geração de renda")  # "oficinas primeiro"
+        self.assertTrue(all(o["meta"] for o in m["objetivos"]))
+
+    def test_ca32_objetivo_desdobra_em_5w2h_e_tarefas(self):
+        m = planejamento.gerar_matriz(planejamento.respostas_da_entrevista(self.e.entrevista), self.e)
+        oficina = m["objetivos"][0]
+        self.assertGreaterEqual(len(oficina["acoes"]), 1)
+        self.assertGreaterEqual(len(oficina["tarefas"]), 1)
+        self.assertTrue(all(a["quem"] and a["quando"] for a in oficina["acoes"]))
+
+    def test_ca33_planejar_pelo_whatsapp_com_5_perguntas(self):
+        # Dado a coordenadora Quando escreve "planejar" e responde 5 perguntas Então recebe a matriz e o aviso de horas
+        self.zap.receber("coordenadora", "planejar")
+        respostas = ["Pra nenhuma mulher daqui depender de ninguém.", "Ter sede própria e atender o dobro.",
+                     "As oficinas e a feira. Oficinas primeiro.", "Pelo número de mulheres atendidas.", "umas 30 horas"]
+        for r in respostas:
+            self.zap.receber("coordenadora", r)
+        self.assertEqual(self.e.planejamento["origem"], "whatsapp")
+        self.assertEqual(self.e.planejamento["status"], "rascunho")
+        textos = " ".join(m["texto"] for m in self.zap.conversas["coordenadora"])
+        self.assertIn("Missão:", textos)
+        self.assertIn("o cadastro mostra 56 h", textos)
+
+    def test_ca34_aprovar_plano(self):
+        self.zap.receber("coordenadora", "aprovar")
+        self.assertEqual(self.e.planejamento["status"], "aprovado")
 
 
 if __name__ == "__main__":
