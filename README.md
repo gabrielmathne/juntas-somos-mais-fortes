@@ -28,7 +28,8 @@ E um **site** para quem prefere ver tudo de uma vez:
 - **Transparência**, com painéis públicos sem login, simples e autoexplicativos: entradas, saídas, cada R$ 100, custo por pessoa, orçamento por projeto, metas e atendimentos.
 - **Quero ajudar**, com o cadastro de voluntária ou doador. A coordenadora recebe um alerta no WhatsApp na hora.
 - **Acessibilidade e inclusão**, aberta a qualquer pessoa e sem pedir laudo ou dado: como acolher, como apoiar as mães e a agenda das palestras. Ver [`docs/acessibilidade-maes-neurodivergentes.md`](docs/acessibilidade-maes-neurodivergentes.md).
-- **Administração**, o painel da coordenadora: alertas com sugestão, pauta, atas geradas por áudio, capacidade da equipe, metas SMART e lançamentos.
+- **Administração**, o painel da coordenadora, separado em abas com um assunto cada: **Hoje** (4 números e só os 3 alertas mais urgentes) · Alertas (agrupados por gravidade) · Equipe · Dinheiro · Metas · Reuniões (pauta, atas por áudio, histórico).
+- A **Transparência** também é separada em abas: Resumo · Projetos · Metas 2027 · Atendimentos.
 
 ## 3. Como rodar (sem instalar nada além do Python)
 Requisito: **Python 3.12+**. Não há dependências externas, porque usamos só a biblioteca padrão.
@@ -41,7 +42,7 @@ Abra **http://localhost:8000**.
 ```powershell
 python -m unittest -v
 ```
-Roda os **28 testes de aceite** da spec. A saída registrada está em [`docs/evidencias/testes_unittest.txt`](docs/evidencias/testes_unittest.txt).
+Roda os **30 testes de aceite** da spec. A saída registrada está em [`docs/evidencias/testes_unittest.txt`](docs/evidencias/testes_unittest.txt).
 
 ```powershell
 python scripts/gerar_dados_sinteticos.py
@@ -73,7 +74,7 @@ A divisão foi definida no início e registrada nos briefings de cada frente. A 
   2. **Propose:** a equipe tomou as decisões em conversa com o agente, como stakeholder.
   3. **Review:** as regras foram registradas em [`docs/spec.md`](docs/spec.md).
   4. **Apply:** o agente implementou o código seguindo a spec.
-  5. **Evidência:** 28 testes Dado/Quando/Então, executados de verdade.
+  5. **Evidência:** 30 testes Dado/Quando/Então, executados de verdade.
 - **Princípio de projeto:** **números nunca vêm da IA.** Capacidade, custo por pessoa, orçamento e alertas são calculados por regras testadas. A IA, na versão real, só transcreve, interpreta e redige, e a ONG decide.
 - **Rastreabilidade:** cada critério da spec (`CA-xx`) tem um teste com o mesmo número em `tests/test_sistema.py`.
 
@@ -116,7 +117,7 @@ app/
 dados/           CSVs sintéticos do desafio + sintéticos complementares (ver dados/LEIAME.md)
 docs/            spec.md · prompts.md · charter.md · acessibilidade-maes-neurodivergentes.md · evidencias/
 scripts/         gerador determinístico dos dados sintéticos complementares
-tests/           28 critérios de aceite (unittest)
+tests/           30 critérios de aceite (unittest)
 ```
 
 ## 9. Licenças

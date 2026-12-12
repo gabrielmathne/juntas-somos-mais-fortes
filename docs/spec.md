@@ -33,6 +33,7 @@ A ONG *Juntas Somos Mais Fortes* (perfil sintético, Recife/PE) apoia mulheres e
 - **RF-08** Receber pelo site o **contato de futura voluntária ou doador** e alertar a coordenadora no WhatsApp.
 - **RF-09** Exibir uma **página de acessibilidade e inclusão** sem pedir laudo ou dado pessoal.
 - **RF-10** Exibir **metas SMART** (rascunho para aprovação), derivadas das metas da equipe.
+- **RF-12** Separar o painel da gestora e a transparência em **abas por assunto**, com uma visão inicial "Hoje" que mostra só o essencial.
 - **RF-11** Oferecer acesso administrativo **de demonstração** (um clique) e documentar a recuperação real em duas etapas pelo telefone.
 
 ## 4. Regras de negócio
@@ -102,6 +103,8 @@ Cada critério tem um teste com o mesmo número em `tests/test_sistema.py`.
 | 26 | Formulário "Quero ajudar" | envio como voluntária | a coordenadora recebe alerta no WhatsApp | RF-08 |
 | 27 | Página de acessibilidade | abro | diz que não pedimos laudo e não tem campos | INV-05 |
 | 28 | Dúvidas registradas | abro a transparência | nenhuma dúvida aparece | INV-04 |
+| 29 | Painel da gestora e transparência em abas | abro cada aba | todas renderizam | RF-05/11 |
+| 30 | 18 alertas | a gestora abre a aba "Hoje" | vê só os 3 urgentes mais importantes | simplicidade |
 
 ## 8. Decisões da equipe (stakeholder)
 1. O WhatsApp é o coração: sem app e sem login para mães e voluntárias.

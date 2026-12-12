@@ -43,6 +43,19 @@ form.campos label{display:block;margin:10px 0 4px;font-weight:600}form.campos in
 .abas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}.abas a{padding:6px 12px;border-radius:999px;background:#efe6f7;text-decoration:none;font-size:.9rem}.abas a.on{background:#6b2fa3;color:#fff}
 .rapidas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px auto;max-width:620px}.rapidas button{background:#fff;border:1px solid #cbb6de;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.85rem}
 footer{text-align:center;color:#776;font-size:.85rem;padding:20px}
+.subabas{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid #ece3f3;margin:14px 0 22px}
+.subabas a{padding:10px 16px;text-decoration:none;color:#5a5163;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-2px}
+.subabas a.on{color:#6b2fa3;border-color:#6b2fa3}
+.cabeca{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}.cabeca h1{margin:0}
+.rotulo{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#7a6f84;font-weight:600}
+.card .kpi{margin:4px 0 2px}.card small{color:#6d6377}
+a.card.atalho{text-decoration:none;color:inherit;transition:transform .1s,box-shadow .1s}a.card.atalho:hover{transform:translateY(-2px);box-shadow:0 4px 12px #6b2fa322}
+a.card.vermelho{border-top:4px solid #c8344a}a.card.vermelho .kpi{color:#c8344a}
+.card.mini .kpi{font-size:1.4rem}
+details.grupo{margin:10px 0}details summary{cursor:pointer;font-weight:700;padding:8px 0;font-size:1.05rem}
+.ponto{display:inline-block;width:10px;height:10px;border-radius:50%;background:#8d4fc8}.ponto.alerta{background:#d9822b}.ponto.perigo{background:#c8344a}
+.vermelho-txt{color:#c8344a}.verde-txt{color:#1d6b3a;font-weight:600}
+h2{color:#3d2a52}
 """
 
 MENU = [("/", "Início"), ("/whatsapp", "WhatsApp"), ("/transparencia", "Transparência"),
@@ -72,14 +85,43 @@ def barra(rotulo, valor, maximo, texto, classe=""):
             f'<div class="trilho"><div class="cheio {classe}" style="width:{pct:.1f}%"></div></div></div>')
 
 
-def lista_alertas(alertas):
+def lista_alertas(alertas, compacto=False):
     if not alertas:
         return "<p>Nenhum alerta. 🎉</p>"
-    nomes = {"alta": "Urgente", "media": "Atenção", "baixa": "Para acompanhar"}
+    if compacto:
+        return "".join(
+            f'<div class="alerta-item {a.gravidade}"><b>{e(a.titulo)}</b><br>'
+            f'<span class="sug">👉 {e(a.sugestao)}</span></div>' for a in alertas)
     return "".join(
-        f'<div class="alerta-item {a.gravidade}"><span class="tag">{nomes[a.gravidade]} · {e(a.origem)}</span> '
-        f'<b>{e(a.titulo)}</b><br>{e(a.detalhe)}<br><span class="sug">👉 {e(a.sugestao)}</span></div>'
+        f'<div class="alerta-item {a.gravidade}"><b>{e(a.titulo)}</b> <span class="tag">{e(a.origem)}</span><br>'
+        f'<span class="explica">{e(a.detalhe)}</span><br><span class="sug">👉 {e(a.sugestao)}</span></div>'
         for a in alertas)
+
+
+def abas(base, atual, itens):
+    return '<nav class="subabas">' + "".join(
+        f'<a class="{"on" if chave == atual else ""}" href="{base}?aba={chave}">{e(nome)}</a>'
+        for chave, nome in itens) + "</nav>"
+
+
+def cor_orcamento(percentual):
+    return "perigo" if percentual > 100 else "alerta" if percentual >= 90 else ""
+
+
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+
+
+def nome_mes(aaaa_mm):
+    return f"{MESES[int(aaaa_mm[5:7]) - 1]}/{aaaa_mm[2:4]}"
+
+
+def cartao_meta(m):
+    base, alvo = float(m["linha_base"]), float(m["alvo"])
+    progresso = f"{m['linha_base']} → {m['alvo']}"
+    return (f'<div class="card"><span class="rotulo">{e(m["objetivo"])}</span>'
+            f'<p style="margin:.4em 0">{e(m["meta_smart"])}</p>'
+            f'{barra("Hoje → meta", base, alvo, progresso)}'
+            f'<small class="explica">{e(m["indicador"])} · responsável: {e(m["responsavel"])} · até {m["prazo"][5:7]}/{m["prazo"][:4]}</small></div>')
 
 
 class App:
@@ -119,58 +161,68 @@ com oficinas de geração de renda, rodas de conversa, palestras de inclusão e 
         return pagina("Início", corpo)
 
     # --------------------------------------------------------- transparência
-    def transparencia(self):
+    def transparencia(self, aba="resumo"):
         s = self.estado
         tot = fin.totais(s.lancamentos)
-        cem = fin.cada_100_reais(s.lancamentos)
-        cpp = fin.custo_por_pessoa(s.lancamentos, s.atendimentos, s.palestras)
-        orc = fin.situacao_orcamento(s.lancamentos, s.orcamento)
-        ent = fin.entradas_por_origem(s.lancamentos)
-        cat = fin.gasto_por_categoria(s.lancamentos)
-        mensal = fin.mensal(s.lancamentos)
-        atend = ind.atendimentos_mensais(s.atendimentos)
-        max_m = max(max(v["entrada"], v["saida"]) for v in mensal.values())
-        max_a = max(atend.values())
+        itens = [("resumo", "Resumo"), ("projetos", "Projetos"), ("metas", "Metas 2027"), ("atendimentos", "Atendimentos")]
+        aba = aba if aba in dict(itens) else "resumo"
+        topo = f"""
+<h1>Transparência</h1>
+<p class="explica">Para onde vai cada real. Aberto a todos, sem login. Só números somados, nunca nomes (LGPD).
+<b>Valores sintéticos de 2026.</b></p>
+{abas('/transparencia', aba, itens)}"""
 
-        cem_html = "".join(barra(p, v, 100, f"R$ {v:.0f}") for p, v in cem.items())
-        cpp_html = "".join(
-            f"<tr><td>{e(p)}</td><td>{fin.brl(c['gasto'])}</td><td>{c['pessoas']:.0f}</td><td><b>{fin.brl(c['por_pessoa'])}</b></td></tr>"
-            for p, c in cpp.items() if c["por_pessoa"])
-        orc_html = "".join(
-            barra(p, o["gasto"], o["orcado"], f"{fin.brl(o['gasto'])} de {fin.brl(o['orcado'])} ({o['percentual']}%)",
-                  "perigo" if o["percentual"] > 100 else "alerta" if o["percentual"] >= 90 else "")
-            for p, o in orc.items())
-        ent_html = "".join(barra(o.capitalize(), v, tot["entradas"], fin.brl(v)) for o, v in ent.items())
-        cat_html = "".join(barra(c.capitalize(), v, tot["saidas"], fin.brl(v)) for c, v in cat.items())
-        mes_html = "".join(
-            f"<tr><td>{m}</td><td>{fin.brl(v['entrada'])}</td><td>{fin.brl(v['saida'])}</td>"
-            f"<td style='width:40%'>{barra('', v['saida'], max_m, '')}</td></tr>" for m, v in mensal.items())
-        at_html = "".join(barra(m, v, max_a, f"{v:.0f} atendimentos") for m, v in atend.items())
-        metas_html = "".join(
-            barra(f"{m['objetivo']}", float(m['linha_base']), float(m['alvo']),
-                  f"{m['linha_base']} → meta {m['alvo']} ({m['indicador']})")
-            for m in s.metas_smart)
-        corpo = f"""
-<h1>Transparência: para onde vai cada real</h1>
-<p class="explica">Painel aberto, sem login. Mostra só números somados, nunca nomes de mães ou crianças (LGPD).
-<b>Valores sintéticos de 2026, criados para o protótipo.</b></p>
+        if aba == "resumo":
+            cem = fin.cada_100_reais(s.lancamentos)
+            cpp = fin.custo_por_pessoa(s.lancamentos, s.atendimentos, s.palestras)
+            cards_cpp = "".join(
+                f'<div class="card mini"><span class="rotulo">{e(p)}</span><div class="kpi">{fin.brl(c["por_pessoa"])}</div>'
+                f'<small class="explica">por pessoa · {c["pessoas"]:.0f} atendidas</small></div>'
+                for p, c in cpp.items() if c["por_pessoa"])
+            corpo = f"""{topo}
 <div class="grade">
- <div class="card"><div class="kpi">{fin.brl(tot['entradas'])}<small>recebido em 2026</small></div></div>
- <div class="card"><div class="kpi">{fin.brl(tot['saidas'])}<small>aplicado nos projetos</small></div></div>
- <div class="card"><div class="kpi">{fin.brl(tot['saldo'])}<small>em caixa para os próximos meses</small></div></div>
+ <div class="card"><span class="rotulo">Recebemos</span><div class="kpi">{fin.brl(tot['entradas'])}</div></div>
+ <div class="card"><span class="rotulo">Aplicamos</span><div class="kpi">{fin.brl(tot['saidas'])}</div></div>
+ <div class="card"><span class="rotulo">Em caixa</span><div class="kpi">{fin.brl(tot['saldo'])}</div></div>
 </div>
-<h2>💜 De cada R$ 100 gastos, quanto vai para cada projeto</h2><div class="card">{cem_html}</div>
-<h2>👩 Quanto custa atender cada pessoa</h2>
-<p class="explica">Gasto do projeto no ano ÷ pessoas atendidas registradas.</p>
-<table><tr><th>Projeto</th><th>Gasto no ano</th><th>Pessoas atendidas</th><th>Custo por pessoa</th></tr>{cpp_html}</table>
-<h2>📦 Orçamento de cada projeto</h2><p class="explica">Laranja: acima de 90%. Vermelho: passou do previsto.</p><div class="card">{orc_html}</div>
-<div class="grade" style="margin-top:14px">
- <div class="card"><h3>De onde vem o dinheiro</h3>{ent_html}</div>
- <div class="card"><h3>Com o que gastamos</h3>{cat_html}</div>
-</div>
-<h2>🎯 Metas para 2027</h2><div class="card">{metas_html}</div>
-<h2>📅 Atendimentos por mês</h2><div class="card">{at_html}<p class="explica">Abril sem registro da roda de conversa. Dezembro inclui estimativa da feira.</p></div>
-<h2>🗓️ Entradas e saídas por mês</h2><table><tr><th>Mês</th><th>Entrou</th><th>Saiu</th><th>Saída</th></tr>{mes_html}</table>"""
+<h2>De cada R$ 100 gastos</h2>
+<div class="card">{''.join(barra(p, v, 100, f'R$ {v:.0f}') for p, v in cem.items())}</div>
+<h2>Quanto custa atender cada pessoa</h2>
+<div class="grade">{cards_cpp}</div>
+<p class="explica">Gasto do projeto no ano ÷ pessoas atendidas registradas.</p>"""
+
+        elif aba == "projetos":
+            orc = fin.situacao_orcamento(s.lancamentos, s.orcamento)
+            ent = fin.entradas_por_origem(s.lancamentos)
+            cat = fin.gasto_por_categoria(s.lancamentos)
+            corpo = f"""{topo}
+<h2>Orçamento de cada projeto</h2>
+<div class="card">{''.join(barra(p, o['gasto'], o['orcado'], f"{o['percentual']:.0f}% usado", cor_orcamento(o['percentual'])) for p, o in orc.items())}
+<p class="explica legenda"><span class="ponto"></span> dentro do previsto &nbsp; <span class="ponto alerta"></span> acima de 90% &nbsp; <span class="ponto perigo"></span> passou do previsto</p></div>
+<div class="grade" style="margin-top:16px">
+ <div class="card"><h3>De onde vem o dinheiro</h3>{''.join(barra(o.capitalize(), v, tot['entradas'], fin.brl(v)) for o, v in ent.items())}</div>
+ <div class="card"><h3>Com o que gastamos</h3>{''.join(barra(c.capitalize(), v, tot['saidas'], fin.brl(v)) for c, v in cat.items())}</div>
+</div>"""
+
+        elif aba == "metas":
+            corpo = f"""{topo}
+<p class="explica">Rascunho das metas para 2027, para aprovação da ONG.</p>
+<div class="grade">{''.join(cartao_meta(m) for m in s.metas_smart)}</div>"""
+
+        else:
+            atend = ind.atendimentos_mensais(s.atendimentos)
+            mensal = fin.mensal(s.lancamentos)
+            max_a = max(atend.values())
+            max_m = max(max(v["entrada"], v["saida"]) for v in mensal.values())
+            linhas_fin = "".join(
+                f"<tr><td>{nome_mes(m)}</td><td>{fin.brl(v['entrada'])}</td><td>{fin.brl(v['saida'])}</td>"
+                f"<td style='width:35%'>{barra('', v['saida'], max_m, '')}</td></tr>" for m, v in mensal.items())
+            corpo = f"""{topo}
+<h2>Pessoas atendidas por mês</h2>
+<div class="card">{''.join(barra(nome_mes(m), v, max_a, f'{v:.0f}') for m, v in atend.items())}
+<p class="explica">Abril sem registro da roda de conversa. Dezembro inclui a estimativa da feira.</p></div>
+<details class="card" style="margin-top:16px"><summary>Ver entradas e saídas mês a mês</summary>
+<table><tr><th>Mês</th><th>Entrou</th><th>Saiu</th><th></th></tr>{linhas_fin}</table></details>"""
         return pagina("Transparência", corpo)
 
     # ---------------------------------------------------------- quero ajudar
@@ -244,61 +296,117 @@ não substitui o acompanhamento de profissionais de saúde e educação.</p>
 confirma a troca. Nenhuma biometria é guardada. No protótipo não há senha nem credencial real.</p></div>"""
         return pagina("Administração", corpo)
 
-    def admin(self):
+    def admin(self, aba="hoje"):
         s = self.estado
         alertas = riscos.todos(s)
+        urgentes = [a for a in alertas if a.gravidade == "alta"]
         oc = ind.ocupacao(s.voluntarias, s.plano_semanal)
-        horas = ind.horas_por_pessoa(s.plano_semanal)
-        vol_html = "".join(
-            barra(v["nome"], horas.get(v["nome"], 0), max(dados.numero(v["horas_semana_disponiveis"]) or 0, 0.01),
-                  f"{horas.get(v['nome'], 0):.0f} h de {dados.numero(v['horas_semana_disponiveis']) or 0:.0f} h",
-                  "perigo" if horas.get(v["nome"], 0) > (dados.numero(v["horas_semana_disponiveis"]) or 0) else "")
-            for v in ind.voluntarias_ativas(s.voluntarias))
-        tarefas = "".join(
-            f"<tr><td>{e(t['tarefa'])}</td><td>{e(t['responsavel']) or '<b style=color:#c8344a>sem responsável</b>'}</td>"
-            f"<td>{t['dia'][8:]}/{t['dia'][5:7]}</td><td>{t['horas']} h</td><td>{e(t['meta_relacionada'])}</td><td>{e(t['status'])}</td></tr>"
-            for t in s.plano_semanal)
-        metas = "".join(
-            f"<tr><td>{e(m['id'])}</td><td>{e(m['meta_smart'])}</td><td>{e(m['indicador'])}</td><td>{m['linha_base']} → {m['alvo']}</td>"
-            f"<td>{e(m['responsavel'])}</td><td class='explica'>{e(m['origem'])}</td></tr>" for m in s.metas_smart)
-        atas_zap = ""
-        for reg in s.atas_whatsapp:
-            itens = "".join(f"<li>{e(x['tarefa'])}: {e(x['responsavel'] or 'SEM RESPONSÁVEL')}"
-                            f"{' até ' + x['prazo'].strftime('%d/%m') if x['prazo'] else ''}</li>"
-                            for x in reg["ata"]["encaminhamentos"])
-            atas_zap += f"<div class='card'><b>{e(reg['audio']['titulo'])}</b><ul>{itens}</ul></div>"
-        atas_hist = "".join(
-            f"<tr><td>{a['data']}</td><td>{e(a['pauta'])}</td><td>{e(a['decisoes'])}</td><td>{e(a['encaminhamentos'])}</td></tr>"
-            for a in s.atas)
-        duv = "".join(f"<li><span class='tag'>{e(d['tema'])}</span> {e(d['duvida'])}</li>" for d in s.duvidas)
-        contatos = "".join(f"<li>{e(c['nome'])} ({'voluntária' if c['tipo'] == 'voluntaria' else 'doador'}): {e(c['contato'])}</li>"
-                           for c in s.contatos) or "<li>Nenhum contato novo hoje.</li>"
-        lanc = "".join(
-            f"<tr><td>{l['data']}</td><td>{'Entrada' if l['tipo'] == 'entrada' else 'Saída'}</td><td>{e(l['projeto'])}</td>"
-            f"<td>{e(l['descricao'])}</td><td>{fin.brl(l['valor'])}</td></tr>" for l in reversed(s.lancamentos[-8:]))
-        altos = sum(1 for a in alertas if a.gravidade == "alta")
-        corpo = f"""
-<h1>Painel da coordenadora</h1>
-<p class="explica">Hoje é {HOJE:%d/%m/%Y} (data do cenário). Acesso de demonstração · <a href="/admin/sair">sair</a></p>
+        tot = fin.totais(s.lancamentos)
+        itens = [("hoje", "Hoje"), ("alertas", f"Alertas ({len(alertas)})"), ("equipe", "Equipe"),
+                 ("dinheiro", "Dinheiro"), ("metas", "Metas"), ("reunioes", "Reuniões")]
+        aba = aba if aba in dict(itens) else "hoje"
+        topo = f"""
+<div class="cabeca"><h1>Olá, Célia 💜</h1>
+<span class="explica">{HOJE:%d/%m/%Y} · acesso de demonstração · <a href="/admin/sair">sair</a></span></div>
+{abas('/admin', aba, itens)}"""
+
+        if aba == "hoje":
+            novos = len(s.contatos)
+            corpo = f"""{topo}
 <div class="grade">
- <div class="card"><div class="kpi">{altos}<small>alertas urgentes de {len(alertas)}</small></div></div>
- <div class="card"><div class="kpi">{oc['percentual']}%<small>da capacidade da equipe usada nesta semana ({oc['demanda']:.0f} h de {oc['capacidade']:.0f} h)</small></div></div>
- <div class="card"><div class="kpi">{len(s.duvidas)}<small>dúvidas das mães na pauta de {PROXIMA_REUNIAO:%d/%m}</small></div></div>
- <div class="card"><div class="kpi">{fin.brl(fin.totais(s.lancamentos)['saldo'])}<small>saldo do ano</small></div></div>
+ <a class="card atalho {'vermelho' if urgentes else ''}" href="/admin?aba=alertas"><span class="rotulo">Precisa de você</span>
+  <div class="kpi">{len(urgentes)}</div><small>alertas urgentes</small></a>
+ <a class="card atalho" href="/admin?aba=equipe"><span class="rotulo">Equipe na semana</span>
+  <div class="kpi">{oc['percentual']:.0f}%</div><small>{oc['demanda']:.0f} h de {oc['capacidade']:.0f} h ocupadas</small></a>
+ <a class="card atalho" href="/admin?aba=dinheiro"><span class="rotulo">Em caixa</span>
+  <div class="kpi">{fin.brl(tot['saldo'])}</div><small>saldo de 2026</small></a>
+ <a class="card atalho" href="/admin?aba=reunioes"><span class="rotulo">Reunião de {PROXIMA_REUNIAO:%d/%m}</span>
+  <div class="kpi">{len(s.duvidas)}</div><small>dúvidas das mães{f' · {novos} contato(s) novo(s)' if novos else ''}</small></a>
 </div>
-<h2>⚠️ Alertas e o que fazer</h2>{lista_alertas(alertas)}
-<h2>📋 Pauta da próxima reunião ({PROXIMA_REUNIAO:%d/%m})</h2>
-<div class="card"><b>Dúvidas das mães (anônimas)</b><ul>{duv}</ul><b>Contatos novos pelo site</b><ul>{contatos}</ul></div>
-<h2>🎙️ Atas geradas por áudio no WhatsApp</h2>{atas_zap or "<p class='explica'>Nenhuma ainda. Mande um áudio na aba WhatsApp.</p>"}
-<h2>👥 Semana da equipe (14 a 18/12)</h2>
-<div class="card">{vol_html}</div>
-<table style="margin-top:10px"><tr><th>Tarefa</th><th>Responsável</th><th>Dia</th><th>Horas</th><th>Meta</th><th>Status</th></tr>{tarefas}</table>
-<h2>🎯 Metas SMART (rascunho para aprovação da ONG)</h2>
-<table><tr><th>#</th><th>Meta</th><th>Indicador</th><th>Base → Alvo</th><th>Responsável</th><th>Veio de</th></tr>{metas}</table>
-<h2>💰 Últimos lançamentos</h2>
-<table><tr><th>Data</th><th>Tipo</th><th>Projeto</th><th>Descrição</th><th>Valor</th></tr>{lanc}</table>
-<h2>🗂️ Atas registradas (ago–dez)</h2>
-<table><tr><th>Data</th><th>Pauta</th><th>Decisão</th><th>Encaminhamentos</th></tr>{atas_hist}</table>"""
+<h2>Faça primeiro</h2>
+{lista_alertas(urgentes[:3], compacto=True)}
+<p><a href="/admin?aba=alertas">Ver todos os {len(alertas)} alertas →</a></p>"""
+
+        elif aba == "alertas":
+            grupos = [("alta", "🔴 Urgente"), ("media", "🟡 Atenção"), ("baixa", "🔵 Para acompanhar")]
+            blocos = ""
+            for g, nome in grupos:
+                lista = [a for a in alertas if a.gravidade == g]
+                if not lista:
+                    continue
+                aberto = " open" if g == "alta" else ""
+                blocos += (f'<details class="grupo"{aberto}><summary>{nome} <span class="tag">{len(lista)}</span></summary>'
+                           f'{lista_alertas(lista)}</details>')
+            corpo = f"""{topo}<p class="explica">Cada alerta traz uma sugestão do que fazer.</p>{blocos}"""
+
+        elif aba == "equipe":
+            horas = ind.horas_por_pessoa(s.plano_semanal)
+            com_tarefa = [v for v in ind.voluntarias_ativas(s.voluntarias) if v["nome"] in horas]
+            sem_tarefa = [v["nome"].split()[0] for v in ind.voluntarias_ativas(s.voluntarias) if v["nome"] not in horas]
+            barras = "".join(
+                barra(v["nome"], horas[v["nome"]], max(dados.numero(v["horas_semana_disponiveis"]) or 0, 0.01),
+                      f"{horas[v['nome']]:.0f} de {dados.numero(v['horas_semana_disponiveis']) or 0:.0f} h",
+                      "perigo" if horas[v["nome"]] > (dados.numero(v["horas_semana_disponiveis"]) or 0) else "")
+                for v in com_tarefa)
+            tarefas = "".join(
+                f"<tr><td>{t['dia'][8:]}/{t['dia'][5:7]}</td><td>{e(t['tarefa'])}</td>"
+                f"<td>{e(t['responsavel'].split()[0]) if t['responsavel'] else '<b class=vermelho-txt>sem responsável</b>'}</td>"
+                f"<td>{t['horas']} h</td></tr>" for t in sorted(s.plano_semanal, key=lambda t: t['dia']))
+            corpo = f"""{topo}
+<div class="card">{barra('Equipe toda', oc['demanda'], oc['capacidade'], f"{oc['demanda']:.0f} de {oc['capacidade']:.0f} h ({oc['percentual']:.0f}%)")}</div>
+<h2>Quem está com tarefa (14 a 18/12)</h2><div class="card">{barras}
+<p class="explica">Livres esta semana: {', '.join(sem_tarefa)}.</p></div>
+<h2>Tarefas da semana</h2>
+<table><tr><th>Dia</th><th>Tarefa</th><th>Quem</th><th>Horas</th></tr>{tarefas}</table>"""
+
+        elif aba == "dinheiro":
+            orc = fin.situacao_orcamento(s.lancamentos, s.orcamento)
+            lanc = "".join(
+                f"<tr><td>{l['data'][8:]}/{l['data'][5:7]}</td><td>{e(l['projeto'])}</td>"
+                f"<td>{e(l['descricao'].replace('Via WhatsApp: ', '💬 '))}</td>"
+                f"<td class='{'verde-txt' if l['tipo'] == 'entrada' else ''}'>{'+' if l['tipo'] == 'entrada' else '−'} {fin.brl(l['valor'])}</td></tr>"
+                for l in reversed(s.lancamentos[-6:]))
+            corpo = f"""{topo}
+<div class="grade">
+ <div class="card"><span class="rotulo">Entrou</span><div class="kpi">{fin.brl(tot['entradas'])}</div></div>
+ <div class="card"><span class="rotulo">Saiu</span><div class="kpi">{fin.brl(tot['saidas'])}</div></div>
+ <div class="card"><span class="rotulo">Em caixa</span><div class="kpi">{fin.brl(tot['saldo'])}</div></div>
+</div>
+<h2>Orçamento por projeto</h2>
+<div class="card">{''.join(barra(p, o['gasto'], o['orcado'], f"{fin.brl(o['gasto'])} de {fin.brl(o['orcado'])}", cor_orcamento(o['percentual'])) for p, o in orc.items())}</div>
+<h2>Últimos lançamentos</h2>
+<table><tr><th>Data</th><th>Projeto</th><th>Descrição</th><th>Valor</th></tr>{lanc}</table>
+<p class="explica">Para lançar, mande no WhatsApp: "gastei 50 em lanche da roda".</p>"""
+
+        elif aba == "metas":
+            corpo = f"""{topo}<p class="explica">Rascunho para aprovação da ONG. A IA sugere, a ONG decide.</p>
+<div class="grade">{''.join(cartao_meta(m) for m in s.metas_smart)}</div>"""
+
+        else:
+            duv = "".join(f"<li><span class='tag'>{e(d['tema'])}</span> {e(d['duvida'])}</li>" for d in s.duvidas)
+            contatos = "".join(f"<li>{e(c['nome'])} · {'quer ser voluntária' if c['tipo'] == 'voluntaria' else 'quer doar'} · {e(c['contato'])}</li>"
+                               for c in s.contatos)
+            soltos = [a.titulo.split(': ', 1)[-1] for a in alertas if "responsável" in a.titulo.lower()]
+            atas_zap = ""
+            for reg in s.atas_whatsapp:
+                itens_ata = "".join(f"<li>{e(x['tarefa'])}: <b>{e(x['responsavel'] or 'sem responsável')}</b>"
+                                    f"{' até ' + x['prazo'].strftime('%d/%m') if x['prazo'] else ''}</li>"
+                                    for x in reg["ata"]["encaminhamentos"])
+                atas_zap += f"<div class='card'><b>🎙️ {e(reg['audio']['titulo'])}</b><ul>{itens_ata}</ul></div>"
+            hist = "".join(
+                f"<tr><td>{a['data'][8:]}/{a['data'][5:7]}</td><td>{e(a['pauta'])}</td><td>{e(a['decisoes'])}</td><td>{e(a['encaminhamentos'])}</td></tr>"
+                for a in s.atas)
+            corpo = f"""{topo}
+<h2>Pauta de {PROXIMA_REUNIAO:%d/%m}</h2>
+<div class="grade">
+ <div class="card"><h3>Dúvidas das mães</h3><ul>{duv}</ul></div>
+ <div class="card"><h3>Precisa de responsável</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in soltos) or '<li>Nada pendente.</li>'}</ul>
+ {f'<h3>Contatos novos pelo site</h3><ul>{contatos}</ul>' if contatos else ''}</div>
+</div>
+<h2>Atas feitas por áudio</h2>
+{atas_zap or "<p class='explica'>Nenhuma ainda. Mande um áudio da reunião no WhatsApp.</p>"}
+<details class="card" style="margin-top:16px"><summary>Ver atas anteriores (ago a dez)</summary>
+<table><tr><th>Data</th><th>Pauta</th><th>Decisão</th><th>Encaminhamentos</th></tr>{hist}</table></details>"""
         return pagina("Administração", corpo)
 
     # -------------------------------------------------------------- whatsapp
@@ -362,10 +470,11 @@ class Handler(BaseHTTPRequestHandler):
         a = self.app
         logado = "demo=coordenadora" in (self.headers.get("Cookie") or "")
         rotas = {
-            "/": a.inicio, "/transparencia": a.transparencia, "/acessibilidade": a.acessibilidade,
+            "/": a.inicio, "/acessibilidade": a.acessibilidade,
+            "/transparencia": lambda: a.transparencia(q.get("aba", ["resumo"])[0]),
             "/quero-ajudar": lambda: a.quero_ajudar(q.get("ok", [None])[0]),
             "/whatsapp": lambda: a.whatsapp(q.get("p", ["coordenadora"])[0]),
-            "/admin": a.admin if logado else a.admin_entrada,
+            "/admin": (lambda: a.admin(q.get("aba", ["hoje"])[0])) if logado else a.admin_entrada,
         }
         if url.path == "/admin/entrar":
             return self._redirecionar("/admin", {"Set-Cookie": "demo=coordenadora; Path=/; HttpOnly; SameSite=Lax"})

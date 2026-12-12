@@ -16,6 +16,7 @@
 | 8 | Tudo sintético, WhatsApp simulado (solução real no README), áudio vira ata com alertas, site com WhatsApp + admin + "quero ajudar" + transparência, dúvidas vão para a ata. **Sem chaves de API.** | Definiu a IA da demo como simulada e offline, com regras determinísticas, e a stack sem dependências. | Conversa |
 | 9 | Stack mais adequada, documentar que foi feito por IA. Admin por clique. Verificação facial em 2 etapas? (pediu prós e contras) | Analisou a verificação facial. Prós: sem senha, difícil de compartilhar, gesto familiar. Contras: biometria é dado sensível pela LGPD, custo, exclusão de celulares simples, ponto único de falha, impossível de demonstrar com honestidade. Recomendou duas etapas pelo telefone + segunda administradora. | Conversa |
 | 10 | "Vamos manter da maneira que gere menos custo, duas etapas com o número de telefone. Vamos começar!" | **Construção:** (a) gerador determinístico de dados sintéticos; (b) núcleo de regras (`dados`, `indicadores`, `financeiro`, `riscos`, `atas`); (c) bot do WhatsApp simulado com 4 perfis; (d) site com 5 áreas; (e) 28 testes Dado/Quando/Então; (f) documentação. | Commits do repositório; `docs/evidencias/testes_unittest.txt` (28 testes OK) |
+| 11 | "As informações estão muito carregadas; precisamos de dados mais segregados e visão mais limpa, ainda mais para a gestora." | Separou o painel da gestora em abas (Hoje, Alertas, Equipe, Dinheiro, Metas, Reuniões) e a transparência em abas (Resumo, Projetos, Metas, Atendimentos). A aba "Hoje" mostra 4 números e só 3 alertas. Os alertas foram agrupados por gravidade e o histórico ficou recolhido. Acrescentou os testes CA-29 e CA-30. | 30 testes OK; telas conferidas no navegador |
 
 ## Decisões que o agente **não** tomou sozinho
 - Uso de dados financeiros sintéticos criados pela equipe: autorizado no pedido 8.
@@ -24,5 +25,5 @@
 - As metas SMART são **rascunho para aprovação da ONG**. A IA sugere e a ONG decide.
 
 ## Verificação
-- `python -m unittest -v` → **28 testes, OK**. A saída completa está em `docs/evidencias/testes_unittest.txt`.
+- `python -m unittest -v` → **30 testes, OK**. A saída completa está em `docs/evidencias/testes_unittest.txt`.
 - O site foi aberto no navegador e as 3 cenas da demo foram executadas (ver README, seção 4).

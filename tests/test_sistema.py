@@ -174,6 +174,17 @@ class TestSite(unittest.TestCase):
             self.assertIn("<!DOCTYPE html>", pagina)
             self.assertIn("sintéticos", pagina)
 
+    def test_ca29_todas_as_abas_renderizam(self):
+        # Dado o painel da gestora e a transparência separados em abas Quando abro cada aba Então todas renderizam
+        for aba in ("hoje", "alertas", "equipe", "dinheiro", "metas", "reunioes"):
+            self.assertIn("Olá, Célia", self.app.admin(aba))
+        for aba in ("resumo", "projetos", "metas", "atendimentos"):
+            self.assertIn("Transparência", self.app.transparencia(aba))
+
+    def test_ca30_aba_hoje_mostra_no_maximo_3_alertas(self):
+        # Dado 18 alertas Quando a gestora abre "Hoje" Então vê só os 3 urgentes mais importantes
+        self.assertEqual(self.app.admin("hoje").count('class="alerta-item'), 3)
+
     def test_ca26_contato_do_site_gera_alerta_no_whatsapp(self):
         self.app.registrar_contato("voluntaria", "Maria Teste", "(81) 90000-0000", "sei costurar")
         self.assertIn("Maria Teste quer ser voluntária", self.app.zap.conversas["coordenadora"][-1]["texto"])

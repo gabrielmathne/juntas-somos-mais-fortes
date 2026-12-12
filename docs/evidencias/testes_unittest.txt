@@ -20,6 +20,8 @@ test_ca25_paginas_renderizam (tests.test_sistema.TestSite.test_ca25_paginas_rend
 test_ca26_contato_do_site_gera_alerta_no_whatsapp (tests.test_sistema.TestSite.test_ca26_contato_do_site_gera_alerta_no_whatsapp) ... ok
 test_ca27_acessibilidade_nao_pede_laudo_nem_dados (tests.test_sistema.TestSite.test_ca27_acessibilidade_nao_pede_laudo_nem_dados) ... ok
 test_ca28_transparencia_nao_expoe_duvidas_nem_nomes_de_maes (tests.test_sistema.TestSite.test_ca28_transparencia_nao_expoe_duvidas_nem_nomes_de_maes) ... ok
+test_ca29_todas_as_abas_renderizam (tests.test_sistema.TestSite.test_ca29_todas_as_abas_renderizam) ... ok
+test_ca30_aba_hoje_mostra_no_maximo_3_alertas (tests.test_sistema.TestSite.test_ca30_aba_hoje_mostra_no_maximo_3_alertas) ... ok
 test_ca19_gasto_pelo_whatsapp_estoura_orcamento_e_alerta (tests.test_sistema.TestWhatsAppSimulado.test_ca19_gasto_pelo_whatsapp_estoura_orcamento_e_alerta) ... ok
 test_ca20_duvida_da_mae_vai_para_a_pauta_e_avisa_coordenacao (tests.test_sistema.TestWhatsAppSimulado.test_ca20_duvida_da_mae_vai_para_a_pauta_e_avisa_coordenacao) ... ok
 test_ca21_ausencia_de_voluntaria_sugere_substituta (tests.test_sistema.TestWhatsAppSimulado.test_ca21_ausencia_de_voluntaria_sugere_substituta) ... ok
@@ -28,6 +30,6 @@ test_ca23_nao_aceita_voluntaria_inativa_como_responsavel (tests.test_sistema.Tes
 test_ca24_relatorio_do_doador (tests.test_sistema.TestWhatsAppSimulado.test_ca24_relatorio_do_doador) ... ok
 
 ----------------------------------------------------------------------
-Ran 28 tests in 0.076s
+Ran 30 tests in 0.051s
 
 OK
